@@ -27,19 +27,18 @@
     }
     body.free-mode {
       background:
-        radial-gradient(circle at 50% 15%, rgba(244, 63, 94, 0.45) 0%, transparent 52%),
+        radial-gradient(circle at 50% 15%, rgba(244, 63, 94, 0.48) 0%, transparent 55%),
         linear-gradient(180deg, #701a75 0%, #4c0519 52%, #14041c 100%);
     }
 
-    /* Latar Siluet Kuil Langit & Sinar Keemasan */
-    .temple-backdrop {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-    }
+    .temple-backdrop { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .sun-rays {
       position: absolute; top: -20%; left: 25%; width: 50%; height: 80%;
       background: conic-gradient(from 160deg at 50% 20%, transparent 0deg, rgba(254, 240, 138, 0.16) 15deg, transparent 30deg, rgba(254, 240, 138, 0.12) 45deg, transparent 60deg);
       filter: blur(8px);
+      animation: rotateRays 28s linear infinite;
     }
+    @keyframes rotateRays { 0% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } 100% { transform: rotate(-4deg); } }
 
     .game-shell {
       position: relative; z-index: 2;
@@ -61,16 +60,36 @@
     .top-badge-right { text-align: right; font-size: 0.7rem; font-weight: 800; color: var(--gold-light); text-shadow: 0 2px 4px #000; }
 
     /* Arena 3 Kolom */
-    .main-arena { display: grid; grid-template-columns: 165px 1fr 215px; gap: 12px; align-items: center; }
+    .main-arena { display: grid; grid-template-columns: 172px 1fr 215px; gap: 12px; align-items: center; }
 
-    .left-hud { display: flex; flex-direction: column; gap: 8px; }
+    .left-hud { display: flex; flex-direction: column; gap: 7px; }
     .shield-box {
       background: radial-gradient(circle at 50% 25%, #4c1d95 0%, #180833 100%);
-      border: 2.5px solid var(--gold-main); border-radius: 18px; padding: 8px 6px; text-align: center;
+      border: 2.5px solid var(--gold-main); border-radius: 16px; padding: 7px 6px; text-align: center;
       box-shadow: 0 6px 18px rgba(0,0,0,0.75), inset 0 0 14px rgba(245,185,66,0.35);
     }
-    .shield-label { font-size: 0.66rem; font-weight: 900; color: #5eead4; line-height: 1.15; text-shadow: 0 1px 3px #000; }
-    .shield-val { font-size: 1.65rem; font-weight: 900; color: var(--gold-light); text-shadow: 0 3px 6px #000; margin-top: 2px; }
+    .shield-label { font-size: 0.64rem; font-weight: 900; color: #5eead4; line-height: 1.15; text-shadow: 0 1px 3px #000; }
+    .shield-val { font-size: 1.55rem; font-weight: 900; color: var(--gold-light); text-shadow: 0 3px 6px #000; margin-top: 1px; }
+
+    /* Tombol BELI SCATTER */
+    .buy-scatter-btn {
+      background: linear-gradient(180deg, #f59e0b 0%, #b45309 55%, #78350f 100%);
+      border: 2px solid #fef08a; border-radius: 14px; padding: 8px 6px;
+      color: #fff; text-align: center; cursor: pointer;
+      box-shadow: 0 5px 15px rgba(245, 158, 11, 0.45), inset 0 1px 2px rgba(255,255,255,0.6);
+      transition: transform 0.15s ease, filter 0.15s ease;
+      animation: pulseBuyBtn 2.4s infinite ease-in-out;
+    }
+    .buy-scatter-btn:hover:not(:disabled) { transform: scale(1.03); filter: brightness(1.1); }
+    .buy-scatter-btn:active:not(:disabled) { transform: scale(0.97); }
+    .buy-scatter-btn:disabled { opacity: 0.45; cursor: not-allowed; animation: none; }
+    @keyframes pulseBuyBtn {
+      0%, 100% { box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4); }
+      50% { box-shadow: 0 0 20px rgba(254, 240, 138, 0.85); }
+    }
+    .buy-title { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.5px; text-shadow: 0 1px 3px #000; display: block; }
+    .buy-price { font-size: 0.88rem; font-weight: 900; color: #fef08a; text-shadow: 0 2px 4px #000; display: block; margin-top: 2px; }
+
     .auto-toggle-mini {
       margin-top: 5px; background: linear-gradient(180deg, #ff75a0 0%, #be185d 100%);
       border: 1px solid #fff3b0; color: #fff; font-size: 0.65rem; font-weight: 800;
@@ -80,16 +99,18 @@
 
     .history-panel {
       background: linear-gradient(180deg, rgba(28, 11, 54, 0.92) 0%, rgba(12, 4, 24, 0.96) 100%);
-      border: 2px solid var(--gold-main); border-radius: 12px; padding: 6px; min-height: 130px;
+      border: 2px solid var(--gold-main); border-radius: 12px; padding: 6px; min-height: 112px;
       display: flex; flex-direction: column; gap: 4px; box-shadow: 0 6px 16px rgba(0,0,0,0.75);
     }
     .history-header { font-size: 0.62rem; font-weight: 800; color: var(--gold-light); text-align: center; border-bottom: 1px solid rgba(245,185,66,0.35); padding-bottom: 3px; }
     .history-list { display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; }
     .history-row {
       display: flex; align-items: center; justify-content: space-between;
-      background: rgba(255,255,255,0.07); border-radius: 6px; padding: 3px 6px;
+      background: rgba(255,255,255,0.07); border-radius: 6px; padding: 2px 6px;
+      animation: slideInHist 0.25s ease-out;
     }
-    .history-row img { width: 20px; height: 20px; object-fit: cover; border-radius: 4px; }
+    @keyframes slideInHist { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+    .history-row img { width: 20px; height: 20px; object-fit: contain; border-radius: 4px; }
     .history-qty { color: #cbd5e1; font-weight: 800; }
     .history-pts { color: var(--gold-light); font-weight: 900; }
 
@@ -100,12 +121,13 @@
       border: 4px solid var(--gold-main); border-radius: 16px; padding: 8px;
       box-shadow: 0 0 0 2px #451a03, 0 16px 38px rgba(0,0,0,0.9), inset 0 0 28px rgba(0,0,0,0.85);
     }
-    .board-frame.shake-board { animation: boardShake 0.42s ease-in-out; }
+    .board-frame.shake-board { animation: boardShake 0.45s ease-in-out; }
     @keyframes boardShake {
       0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-4px, 3px); }
-      50% { transform: translate(4px, -3px); }
-      75% { transform: translate(-3px, 2px); }
+      20% { transform: translate(-5px, 3px); }
+      40% { transform: translate(5px, -3px); }
+      60% { transform: translate(-4px, 2px); }
+      80% { transform: translate(4px, -2px); }
     }
 
     .grid-board {
@@ -113,54 +135,95 @@
       gap: 5px; aspect-ratio: 6 / 5; position: relative; z-index: 4;
     }
     .cell {
-      background: radial-gradient(circle, rgba(59, 23, 107, 0.5) 0%, rgba(20, 7, 42, 0.85) 100%);
-      border: 1px solid rgba(245, 185, 66, 0.14); border-radius: 10px;
+      background: radial-gradient(circle, rgba(59, 23, 107, 0.52) 0%, rgba(20, 7, 42, 0.88) 100%);
+      border: 1px solid rgba(245, 185, 66, 0.16); border-radius: 10px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
+      transition: transform 0.2s ease;
     }
-    .cell.drop-in { animation: dropAnim 0.3s cubic-bezier(0.22,1,0.36,1); }
-    @keyframes dropAnim { 0% { transform: translateY(-35px) scale(0.86); opacity: 0.2; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
 
+    /* Animasi Jatuh Bertahap per Kolom + Memantul */
+    .cell.drop-in {
+      animation: cascadeDrop 0.44s cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
+      animation-delay: calc(var(--col, 0) * 45ms + var(--row, 0) * 18ms);
+    }
+    @keyframes cascadeDrop {
+      0% { transform: translateY(-90px) scale(0.78); opacity: 0; }
+      70% { transform: translateY(5px) scale(1.03); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    /* Animasi Pecah & Kilau Emas saat Menang */
     .cell.matched {
       border: 2.5px solid #fff3b0;
-      box-shadow: 0 0 22px #fbbf24, inset 0 0 16px #fef08a;
-      animation: glowWinCell 0.55s ease forwards; z-index: 6;
+      box-shadow: 0 0 24px #fbbf24, inset 0 0 18px #fef08a;
+      animation: shatterWin 0.56s cubic-bezier(0.36, 0, 0.66, -0.56) forwards;
+      z-index: 6;
     }
-    @keyframes glowWinCell {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-      100% { transform: scale(0.1); opacity: 0; }
+    @keyframes shatterWin {
+      0% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+      35% { transform: scale(1.16) rotate(4deg); filter: brightness(1.65); }
+      65% { transform: scale(1.08) rotate(-3deg); filter: brightness(1.9); opacity: 0.9; }
+      100% { transform: scale(0.05) rotate(12deg); opacity: 0; }
     }
 
-    /* Pemangkasan Tepi Kotak pada Simbol agar Menyatu dengan Papan */
+    /* Potongan Artefak Presisi Tengah (Tanpa Terpotong Sisi Kiri/Kanan) */
     .sym-crop-box {
-      width: 86%; height: 86%; max-width: 72px; max-height: 72px;
-      border-radius: 12px; overflow: hidden;
+      width: 90%; height: 90%; max-width: 78px; max-height: 78px;
+      border-radius: 10px; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
       position: relative;
+      animation: idleFloat 3.4s ease-in-out infinite;
+      animation-delay: calc((var(--col, 0) + var(--row, 0)) * 180ms);
+    }
+    @keyframes idleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
     }
     .sym-img {
-      width: 100%; height: 100%; object-fit: cover;
-      transform: scale(1.16);
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transform: scale(1.02);
       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.85));
     }
 
-    /* Perbaikan Khusus Bola Petir: Zoom ke Tengah agar Teks '5x' Bawaan Hilang */
-    .cell.mult-cell .sym-crop-box {
-      border-radius: 50%;
-      border: 2px solid #7dd3fc;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+    /* Kartu SCATTER: Tampil Utuh 100% dengan Animasi Aura Emas */
+    .cell.scatter-cell {
+      border: 2px solid #fde047;
+      box-shadow: inset 0 0 14px rgba(253, 224, 71, 0.45);
+      animation: scatterLand 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .cell.mult-cell .sym-img {
-      transform: scale(1.42) translateY(3%);
+    @keyframes scatterLand {
+      0% { transform: scale(0.5) rotate(-8deg); }
+      60% { transform: scale(1.15) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
     }
-
     .cell.scatter-cell .sym-crop-box {
-      border: 2px solid var(--gold-light);
-      box-shadow: 0 0 14px rgba(245, 185, 66, 0.8);
+      width: 94%; height: 94%;
+      border-radius: 8px;
     }
     .cell.scatter-cell .sym-img {
-      transform: scale(1.12);
+      object-fit: contain;
+      transform: scale(1);
+    }
+
+    /* Bola Petir Pengali: Fokus Tengah + Animasi Denyut Listrik */
+    .cell.mult-cell .sym-crop-box {
+      width: 82%; height: 82%;
+      border-radius: 50%;
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.9);
+      animation: boltOrbPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes boltOrbPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 12px rgba(56, 189, 248, 0.75); }
+      50% { transform: scale(1.07); box-shadow: 0 0 22px rgba(125, 211, 252, 1); }
+    }
+    .cell.mult-cell .sym-img {
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.38);
     }
 
     .sym-tag {
@@ -175,23 +238,23 @@
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
       pointer-events: none; z-index: 15; opacity: 0;
     }
-    .floating-win-pop.show { animation: popScoreFloat 0.75s ease-out forwards; }
+    .floating-win-pop.show { animation: popScoreFloat 0.78s ease-out forwards; }
     .floating-win-pop span {
-      font-size: 2.4rem; font-weight: 900; color: #fff;
-      text-shadow: 0 3px 0 #78350f, 0 0 20px #fbbf24, 0 6px 16px #000;
+      font-size: 2.5rem; font-weight: 900; color: #fff;
+      text-shadow: 0 3px 0 #78350f, 0 0 22px #fbbf24, 0 6px 16px #000;
     }
     @keyframes popScoreFloat {
-      0% { opacity: 0; transform: scale(0.6) translateY(10px); }
-      30% { opacity: 1; transform: scale(1.12) translateY(0); }
-      80% { opacity: 1; transform: scale(1) translateY(-6px); }
-      100% { opacity: 0; transform: scale(0.95) translateY(-16px); }
+      0% { opacity: 0; transform: scale(0.55) translateY(12px); }
+      30% { opacity: 1; transform: scale(1.15) translateY(0); }
+      80% { opacity: 1; transform: scale(1) translateY(-8px); }
+      100% { opacity: 0; transform: scale(0.95) translateY(-18px); }
     }
 
     .lightning-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; opacity: 0; }
-    .lightning-overlay.flash { animation: boltFlash 0.65s ease-out forwards; }
-    @keyframes boltFlash { 0% { opacity: 1; background: rgba(100,223,223,0.3); } 100% { opacity: 0; background: transparent; } }
+    .lightning-overlay.flash { animation: boltFlash 0.68s ease-out forwards; }
+    @keyframes boltFlash { 0% { opacity: 1; background: rgba(100,223,223,0.34); } 100% { opacity: 0; background: transparent; } }
 
-    /* Kolom Kanan: Logo & Karakter Arya Bima Menyatu Halus (Tanpa Kotak Persegi) */
+    /* Kolom Kanan: Logo & Karakter Arya Bima */
     .right-hero-col { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; }
     .game-logo-emblem { text-align: center; padding: 2px 6px; z-index: 3; }
     .logo-top {
@@ -208,10 +271,9 @@
     }
     .hero-figure-wrap {
       width: 210px; height: 280px; display: flex; align-items: center; justify-content: center;
-      animation: heroBreath 3.2s ease-in-out infinite;
+      animation: heroBreath 3s ease-in-out infinite;
       position: relative;
     }
-    /* Masking Gradasi Melingkar agar Tepi Kotak Gambar Arya Bima Menyatu ke Latar Belakang */
     .hero-figure-wrap img {
       width: 100%; height: 100%; object-fit: cover; object-position: top center;
       border-radius: 28px;
@@ -220,10 +282,10 @@
       filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.45));
     }
     .right-hero-col.power-up .hero-figure-wrap { animation: heroStrike 0.45s ease-in-out 2; }
-    @keyframes heroBreath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes heroBreath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
     @keyframes heroStrike {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); filter: drop-shadow(0 0 24px #64dfdf); }
+      50% { transform: scale(1.08); filter: drop-shadow(0 0 26px #64dfdf); }
     }
 
     /* Bilah Kontrol Bawah */
@@ -255,13 +317,15 @@
       border: 3px solid #fff; color: #1e0a3c; font-weight: 900; font-size: 0.78rem;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
       box-shadow: 0 0 20px rgba(245, 185, 66, 0.75);
+      transition: transform 0.15s ease;
     }
+    .main-spin-orb:active:not(:disabled) { transform: scale(0.92) rotate(25deg); }
     .main-spin-orb:disabled { opacity: 0.55; cursor: not-allowed; }
 
     @media (max-width: 820px) {
       .main-arena { grid-template-columns: 1fr; }
-      .left-hud { flex-direction: row; }
-      .shield-box { flex: 1; }
+      .left-hud { flex-direction: row; flex-wrap: wrap; }
+      .shield-box, .buy-scatter-btn { flex: 1; min-width: 95px; }
       .history-panel { display: none; }
       .right-hero-col { flex-direction: row; justify-content: space-around; }
       .hero-figure-wrap { width: 115px; height: 135px; }
@@ -274,12 +338,14 @@
       align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-card { background: #1e0e38; border: 2px solid var(--gold-main); border-radius: 16px; padding: 18px; width: 100%; max-width: 440px; }
-    .modal-card h2 { color: var(--gold-light); font-size: 1.02rem; margin-bottom: 10px; }
-    .pay-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; font-size: 0.78rem; }
+    .modal-card { background: #1e0e38; border: 2px solid var(--gold-main); border-radius: 16px; padding: 18px; width: 100%; max-width: 440px; text-align: center; }
+    .modal-card h2 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 10px; }
+    .pay-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; font-size: 0.78rem; text-align: left; }
     .pay-item { background: rgba(255,255,255,0.06); padding: 6px 8px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
-    .pay-item img { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; }
-    .close-modal { width: 100%; background: var(--gold-main); color: #1a0f2e; border: none; padding: 10px; border-radius: 10px; font-weight: 900; cursor: pointer; }
+    .pay-item img { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .btn-confirm { flex: 1; background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); color: #fff; border: 1.5px solid #bbf7d0; padding: 10px; border-radius: 10px; font-weight: 900; cursor: pointer; }
+    .btn-cancel { flex: 1; background: rgba(255,255,255,0.12); color: #fff; border: 1.5px solid var(--gold-main); padding: 10px; border-radius: 10px; font-weight: 900; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -306,6 +372,11 @@
 
     <div class="main-arena">
       <div class="left-hud">
+        <button class="buy-scatter-btn" id="buyScatterBtn">
+          <span class="buy-title">⚡ BELI SCATTER</span>
+          <span class="buy-price" id="buyPriceVal">10.000</span>
+        </button>
+
         <div class="shield-box">
           <div class="shield-label">TOTAL<br>PENGALI</div>
           <div class="shield-val" id="totalMultVal">0x</div>
@@ -352,7 +423,7 @@
       </div>
       <div class="hud-center-win">
         <div class="win-big-text" id="mainBannerText">SIAP MEMUTAR ARTEFAK</div>
-        <div class="win-sub-text" id="subBannerText">4+ Scatter memicu 15 Putaran Gratis</div>
+        <div class="win-sub-text" id="subBannerText">4+ Scatter atau Beli Scatter memicu 15 Putaran Gratis</div>
       </div>
       <div class="hud-right-spin">
         <button class="circle-step-btn" id="decBtn">−</button>
@@ -365,16 +436,31 @@
     </div>
   </div>
 
+  <!-- Modal Konfirmasi Beli Scatter -->
+  <div class="modal-backdrop" id="buyModal">
+    <div class="modal-card">
+      <h2>⚡ BELI FITUR PUTARAN GRATIS</h2>
+      <p style="font-size:0.85rem; color:#e2e8f0; line-height:1.5; margin-bottom:8px;">
+        Gunakan <strong style="color:#fde047;" id="modalBuyCost">10.000</strong> Balance simulasi (100x Energi) untuk langsung menjatuhkan <strong>4 Kartu Scatter</strong> dan memicu <strong>15 Putaran Gratis</strong>?
+      </p>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelBuyBtn">Batal</button>
+        <button class="btn-confirm" id="confirmBuyBtn">Ya, Aktifkan!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Panduan -->
   <div class="modal-backdrop" id="infoModal">
     <div class="modal-card">
       <h2>Panduan & Nilai Artefak (Min. 8 Kembar)</h2>
       <div class="pay-list" id="payList"></div>
-      <p style="font-size:0.76rem; color:#cbd5e1; margin-bottom:12px; line-height:1.45;">
+      <p style="font-size:0.76rem; color:#cbd5e1; margin-bottom:12px; line-height:1.45; text-align:left;">
         • <strong>Sistem Pay-Anywhere:</strong> Munculkan 8 atau lebih simbol kembar di posisi mana saja untuk mencetak poin.<br>
-        • <strong>Potret Kesatria (Scatter):</strong> Munculkan 4+ Scatter untuk memicu <strong>15 Putaran Gratis</strong>.<br>
+        • <strong>Potret Kesatria (Scatter):</strong> Munculkan 4+ Scatter atau gunakan <strong>Beli Scatter</strong> untuk 15 Putaran Gratis.<br>
         • <strong>Hiburan Murni:</strong> Tanpa uang asli, deposit, atau penarikan.
       </p>
-      <button class="close-modal" id="closeModalBtn">Tutup Panduan</button>
+      <button class="btn-cancel" style="width:100%;" id="closeModalBtn">Tutup Panduan</button>
     </div>
   </div>
 
@@ -395,7 +481,7 @@
     ];
     const MULTIPLIER_VALUES = [2, 3, 5, 8, 10, 15, 25, 50, 100];
     const ROWS = 5, COLS = 6, COST_STEPS = [50, 100, 200, 500, 1000];
-    let costIndex = 1, points = Number(localStorage.getItem('gatra_points')) || 10000, isSpinning = false, soundEnabled = true, board = [];
+    let costIndex = 1, points = Number(localStorage.getItem('gatra_points')) || 25000, isSpinning = false, soundEnabled = true, board = [];
     let freeSpinsLeft = 0, cumulativeMult = 0, autoFreeSpin = false;
 
     const boardFrameEl = document.getElementById('boardFrame'), lightningOverlayEl = document.getElementById('lightningOverlay');
@@ -403,6 +489,9 @@
     const pointsValEl = document.getElementById('pointsVal'), costValEl = document.getElementById('costVal');
     const tumbleAmountEl = document.getElementById('tumbleAmount'), totalMultValEl = document.getElementById('totalMultVal');
     const freeSpinsValEl = document.getElementById('freeSpinsVal'), autoBonusBtn = document.getElementById('autoBonusBtn');
+    const buyScatterBtn = document.getElementById('buyScatterBtn'), buyPriceValEl = document.getElementById('buyPriceVal');
+    const buyModal = document.getElementById('buyModal'), modalBuyCostEl = document.getElementById('modalBuyCost');
+    const cancelBuyBtn = document.getElementById('cancelBuyBtn'), confirmBuyBtn = document.getElementById('confirmBuyBtn');
     const historyListEl = document.getElementById('historyList'), floatingWinPopEl = document.getElementById('floatingWinPop');
     const floatingWinTextEl = document.getElementById('floatingWinText'), mainBannerTextEl = document.getElementById('mainBannerText');
     const subBannerTextEl = document.getElementById('subBannerText'), spinBtn = document.getElementById('spinBtn');
@@ -456,15 +545,22 @@
       return { isMultiplier: false, ...SYMBOLS[SYMBOLS.length - 1] };
     }
 
-    function initBoard() {
+    function initBoard(forceFourScatters = false) {
       let scatterPlaced = 0;
       board = Array.from({ length: COLS }, () =>
         Array.from({ length: ROWS }, () => {
-          const cell = getRandomCell(scatterPlaced < 6);
+          const cell = getRandomCell(!forceFourScatters && scatterPlaced < 6);
           if (cell.isScatter) scatterPlaced++;
           return cell;
         })
       );
+      if (forceFourScatters) {
+        const chosenCols = [0, 1, 3, 5];
+        chosenCols.forEach((c) => {
+          const r = Math.floor(Math.random() * ROWS);
+          board[c][r] = { isScatter: true, id: 'scatter', isNew: true };
+        });
+      }
       renderBoard(true);
     }
 
@@ -474,6 +570,8 @@
         for (let c = 0; c < COLS; c++) {
           const item = board[c][r], cell = document.createElement('div');
           cell.className = 'cell';
+          cell.style.setProperty('--col', c);
+          cell.style.setProperty('--row', r);
           if (animateAll || item?.isNew) { cell.classList.add('drop-in'); if (item) item.isNew = false; }
           if (matchedCoords.has(`${c},${r}`)) cell.classList.add('matched');
           if (item && item.isScatter) {
@@ -492,11 +590,15 @@
 
     function updateUI() {
       const currentCost = COST_STEPS[costIndex];
+      const buyCost = currentCost * 100;
       const inFreeMode = freeSpinsLeft > 0;
       if (!inFreeMode) autoFreeSpin = false;
       document.body.classList.toggle('free-mode', inFreeMode);
       freeSpinsValEl.textContent = freeSpinsLeft;
       totalMultValEl.textContent = `${cumulativeMult}x`;
+      buyPriceValEl.textContent = buyCost.toLocaleString('id-ID');
+      modalBuyCostEl.textContent = buyCost.toLocaleString('id-ID');
+      buyScatterBtn.disabled = isSpinning || inFreeMode || points < buyCost;
       autoBonusBtn.style.display = inFreeMode ? 'block' : 'none';
       autoBonusBtn.classList.toggle('active', autoFreeSpin);
       autoBonusBtn.textContent = autoFreeSpin ? '⏸ AUTO: ON' : '⚡ AUTO: OFF';
@@ -511,29 +613,36 @@
 
     const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
 
-    async function handleSpin() {
+    async function handleSpin(isBoughtScatter = false) {
       if (isSpinning) return;
       const inFreeMode = freeSpinsLeft > 0;
-      if (!inFreeMode && points < COST_STEPS[0]) {
-        points = 10000;
-        mainBannerTextEl.textContent = 'BALANCE DIISI ULANG +10.000';
-        updateUI();
-        return;
-      }
       const cost = COST_STEPS[costIndex];
-      if (!inFreeMode && points < cost) { costIndex = 0; updateUI(); return; }
+      const buyCost = cost * 100;
+
+      if (isBoughtScatter) {
+        if (points < buyCost) return;
+        points -= buyCost;
+      } else {
+        if (!inFreeMode && points < COST_STEPS[0]) {
+          points = 25000;
+          mainBannerTextEl.textContent = 'BALANCE DIISI ULANG +25.000';
+          updateUI();
+          return;
+        }
+        if (!inFreeMode && points < cost) { costIndex = 0; updateUI(); return; }
+        if (inFreeMode) freeSpinsLeft--;
+        else points -= cost;
+      }
 
       isSpinning = true;
       historyListEl.innerHTML = '';
       tumbleAmountEl.textContent = '0';
-      if (inFreeMode) freeSpinsLeft--;
-      else points -= cost;
-      mainBannerTextEl.textContent = inFreeMode ? `PUTARAN GRATIS (SISA ${freeSpinsLeft})` : 'MEMUTAR ARTEFAK...';
+      mainBannerTextEl.textContent = isBoughtScatter ? '⚡ MEMANGGIL 4 SCATTER...' : (inFreeMode ? `PUTARAN GRATIS (SISA ${freeSpinsLeft})` : 'MEMUTAR ARTEFAK...');
       updateUI();
 
-      playTone(260, 'sine', 0.1);
-      initBoard();
-      await sleep(360);
+      playTone(260, 'sine', 0.12);
+      initBoard(isBoughtScatter);
+      await sleep(580);
 
       let cascadeCount = 0, baseRoundScore = 0;
       while (true) {
@@ -568,7 +677,7 @@
         showFloatingScore(stepScore);
         playTone(420 + cascadeCount * 90, 'triangle', 0.18, 0.1);
         renderBoard(false, matchedSet);
-        await sleep(520);
+        await sleep(560);
 
         for (let c = 0; c < COLS; c++) {
           const remaining = [];
@@ -578,7 +687,7 @@
           board[c] = [...newTop, ...remaining];
         }
         renderBoard(false);
-        await sleep(360);
+        await sleep(460);
       }
 
       let finalRoundScore = baseRoundScore;
@@ -610,7 +719,10 @@
         freeSpinsLeft = 15; cumulativeMult = 0;
         const scatterBonus = cost * (scatterCount === 4 ? 3 : scatterCount === 5 ? 5 : 10);
         points += scatterBonus;
+        triggerLightningEffect();
+        [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.24, 0.11), i * 95));
         mainBannerTextEl.textContent = `🌸 ${scatterCount} SCATTER! +15 PUTARAN GRATIS`;
+        subBannerTextEl.textContent = `Bonus +${scatterBonus.toLocaleString('id-ID')} • Tekan PUTAR atau AUTO`;
         await sleep(1100);
       } else if (inFreeMode && scatterCount >= 3) {
         freeSpinsLeft += 5;
@@ -623,17 +735,27 @@
       updateUI();
       if (autoFreeSpin && freeSpinsLeft > 0) {
         await sleep(650);
-        if (autoFreeSpin && freeSpinsLeft > 0 && !isSpinning) handleSpin();
+        if (autoFreeSpin && freeSpinsLeft > 0 && !isSpinning) handleSpin(false);
       }
     }
+
+    buyScatterBtn.addEventListener('click', () => {
+      if (isSpinning || freeSpinsLeft > 0) return;
+      buyModal.classList.add('open');
+    });
+    cancelBuyBtn.addEventListener('click', () => buyModal.classList.remove('open'));
+    confirmBuyBtn.addEventListener('click', () => {
+      buyModal.classList.remove('open');
+      handleSpin(true);
+    });
 
     autoBonusBtn.addEventListener('click', () => {
       if (freeSpinsLeft <= 0) return;
       autoFreeSpin = !autoFreeSpin;
       updateUI();
-      if (autoFreeSpin && !isSpinning) handleSpin();
+      if (autoFreeSpin && !isSpinning) handleSpin(false);
     });
-    spinBtn.addEventListener('click', handleSpin);
+    spinBtn.addEventListener('click', () => handleSpin(false));
     decBtn.addEventListener('click', () => { if (costIndex > 0) { costIndex--; playTone(300, 'sine', 0.06); updateUI(); } });
     incBtn.addEventListener('click', () => { if (costIndex < COST_STEPS.length - 1) { costIndex++; playTone(380, 'sine', 0.06); updateUI(); } });
     soundBtn.addEventListener('click', () => { soundEnabled = !soundEnabled; soundBtn.textContent = soundEnabled ? '🔊' : '🔇'; });
