@@ -303,7 +303,7 @@
         <button class="round-icon-btn" id="infoBtn" title="Panduan">i</button>
         <button class="round-icon-btn" id="soundBtn" title="Suara">🔊</button>
         <div>
-          <div class="cb-line">POIN <span id="pointsVal">10.000</span></div>
+          <div class="cb-line">BALANCE <span id="pointsVal">10.000</span></div>
           <div class="cb-line">ENERGI <span id="costVal">100</span></div>
         </div>
       </div>
@@ -497,7 +497,7 @@
       const inFreeMode = freeSpinsLeft > 0;
       if (!inFreeMode && points < COST_STEPS[0]) {
         points = 10000;
-        mainBannerTextEl.textContent = 'POIN HIBURAN DIISI ULANG +10.000';
+        mainBannerTextEl.textContent = 'BALANCE DIISI ULANG +10.000';
         updateUI();
         return;
       }
