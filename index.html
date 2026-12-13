@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gatra Nusantara — Kesatria & Mustika Petir</title>
+  <style>
+    :root {
+      --bg-dark: #0e0718;
+      --bg-panel: #1b102e;
+      --gold: #f5b942;
+      --gold-bright: #ffe699;
+      --crimson: #e63946;
+      --emerald: #2ec4b6;
+      --cyan-bolt: #64dfdf;
+      --text-main: #f8f5ff;
+      --text-muted: #b8a9d6;
+      --border-gold: rgba(245, 185, 66, 0.38);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 15%, #2e1754 0%, var(--bg-dark) 80%);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+    .app-container { width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 10px; }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg-panel); border: 1px solid var(--border-gold);
+      border-radius: 14px; padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    }
+    .title-group h1 { font-size: 1.05rem; letter-spacing: 0.6px; color: var(--gold); text-transform: uppercase; }
+    .title-group span { font-size: 0.72rem; color: var(--text-muted); display: block; }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border-gold);
+      color: var(--gold-bright); border-radius: 10px; padding: 6px 10px;
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    .stage-layout { display: grid; grid-template-columns: 1fr 185px; gap: 12px; align-items: stretch; }
+    @media (max-width: 680px) {
+      .stage-layout { grid-template-columns: 1fr; }
+      .hero-card { flex-direction: row !important; padding: 8px 12px !important; justify-content: space-between !important; }
+      .hero-svg-wrap { width: 72px !important; height: 72px !important; }
+      .hero-speech { flex: 1; text-align: left !important; margin-left: 10px; }
+    }
+    .hero-card {
+      background: linear-gradient(180deg, #241340 0%, #160b29 100%);
+      border: 1.5px solid var(--border-gold); border-radius: 16px; padding: 12px 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      position: relative; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+    }
+    .hero-aura {
+      position: absolute; width: 140px; height: 140px;
+      background: radial-gradient(circle, rgba(245,185,66,0.25) 0%, transparent 70%);
+      top: 18%; pointer-events: none; transition: transform 0.4s ease;
+    }
+    .hero-card.power-up .hero-aura {
+      transform: scale(1.65);
+      background: radial-gradient(circle, rgba(100,223,223,0.48) 0%, rgba(245,185,66,0.2) 55%, transparent 75%);
+    }
+    .hero-svg-wrap {
+      width: 148px; height: 175px; display: flex; align-items: center; justify-content: center;
+      animation: heroFloat 3.2s ease-in-out infinite; z-index: 2;
+    }
+    .hero-card.power-up .hero-svg-wrap { animation: heroStrike 0.45s ease-in-out 2; }
+    @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes heroStrike {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.08) rotate(-3deg); }
+      70% { transform: scale(1.08) rotate(3deg); }
+    }
+    .hero-speech {
+      background: rgba(0,0,0,0.45); border: 1px solid rgba(245,185,66,0.3);
+      border-radius: 10px; padding: 8px; text-align: center; z-index: 2; width: 100%;
+    }
+    .hero-name { font-size: 0.72rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; }
+    .hero-quote { font-size: 0.74rem; color: var(--text-main); margin-top: 3px; line-height: 1.3; }
+    .banner {
+      background: linear-gradient(90deg, rgba(245,185,66,0.14), rgba(46,196,182,0.14));
+      border: 1px solid var(--border-gold); border-radius: 12px; padding: 8px 12px;
+      text-align: center; min-height: 46px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .banner-main { font-size: 0.92rem; font-weight: 700; color: var(--gold-bright); }
+    .banner-sub { font-size: 0.74rem; color: var(--text-muted); }
+    .board-wrapper {
+      position: relative; background: linear-gradient(180deg, #1b0f30 0%, #120821 100%);
+      border: 2px solid var(--gold); border-radius: 16px; padding: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.65), inset 0 0 24px rgba(245,185,66,0.14); overflow: hidden;
+    }
+    .board-wrapper.shake-board { animation: boardShake 0.42s ease-in-out; }
+    @keyframes boardShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-4px, 3px); }
+      40% { transform: translate(4px, -3px); }
+      60% { transform: translate(-3px, -2px); }
+      80% { transform: translate(3px, 2px); }
+    }
+    .lightning-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; opacity: 0; }
+    .lightning-overlay.flash { animation: boltFlash 0.65s ease-out forwards; }
+    @keyframes boltFlash {
+      0% { opacity: 1; background: rgba(100,223,223,0.25); }
+      25% { opacity: 0.4; background: transparent; }
+      45% { opacity: 1; background: rgba(255,230,153,0.22); }
+      100% { opacity: 0; background: transparent; }
+    }
+    .bolt-path { stroke-dasharray: 420; stroke-dashoffset: 420; }
+    .lightning-overlay.flash .bolt-path { animation: drawBolt 0.45s ease-out forwards; }
+    @keyframes drawBolt { to { stroke-dashoffset: 0; } }
+    .grid-board {
+      display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1fr);
+      gap: 6px; aspect-ratio: 6 / 5; position: relative; z-index: 5;
+    }
+    .cell {
+      background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; position: relative; padding: 4px;
+      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), opacity 0.25s ease;
+    }
+    .cell.drop-in { animation: dropAnim 0.32s cubic-bezier(0.22,1,0.36,1); }
+    @keyframes dropAnim { 0% { transform: translateY(-35px) scale(0.85); opacity: 0.2; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+    .cell.matched {
+      animation: popMatch 0.42s ease forwards; background: rgba(245,185,66,0.3);
+      border-color: var(--gold-bright); box-shadow: 0 0 16px rgba(245,185,66,0.7);
+    }
+    @keyframes popMatch { 0% { transform: scale(1); } 45% { transform: scale(1.16); } 100% { transform: scale(0); opacity: 0; } }
+    .cell.multiplier-cell {
+      background: radial-gradient(circle, rgba(100,223,223,0.28), rgba(245,185,66,0.22));
+      border: 1.5px solid var(--cyan-bolt); box-shadow: 0 0 12px rgba(100,223,223,0.45);
+    }
+    .cell.multiplier-active { animation: pulseMult 0.55s ease-in-out 2; }
+    @keyframes pulseMult { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); box-shadow: 0 0 22px var(--cyan-bolt); } }
+    .svg-sym { width: 74%; height: 74%; max-width: 44px; max-height: 44px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+    .sym-tag {
+      font-size: 0.62rem; font-weight: 900; color: #0e0718;
+      background: linear-gradient(90deg, var(--gold-bright), var(--cyan-bolt));
+      padding: 1px 5px; border-radius: 6px; margin-top: 1px;
+    }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box { background: var(--bg-panel); border: 1px solid var(--border-gold); border-radius: 12px; padding: 8px 10px; text-align: center; }
+    .stat-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; }
+    .stat-val { font-size: 0.98rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
+    .stat-val.highlight { color: var(--emerald); }
+    .controls { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 8px; align-items: center; }
+    .step-btn {
+      background: var(--bg-panel); border: 1px solid var(--border-gold); color: var(--text-main);
+      border-radius: 12px; height: 52px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .step-btn:disabled, .play-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .play-btn {
+      background: linear-gradient(180deg, #ffd166 0%, #e09f1f 100%); color: #1b0e2e; border: none;
+      border-radius: 14px; height: 56px; font-size: 1.05rem; font-weight: 900; letter-spacing: 0.8px;
+      cursor: pointer; box-shadow: 0 5px 18px rgba(245,185,66,0.4); transition: transform 0.12s ease;
+    }
+    .play-btn:active:not(:disabled) { transform: scale(0.96); }
+    .footer-note { text-align: center; font-size: 0.68rem; color: var(--text-muted); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10,6,18,0.84); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--bg-panel); border: 1px solid var(--gold); border-radius: 16px; padding: 18px; width: 100%; max-width: 420px; }
+    .modal-card h2 { color: var(--gold); font-size: 1.02rem; margin-bottom: 10px; }
+    .pay-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; font-size: 0.78rem; }
+    .pay-item { background: rgba(255,255,255,0.05); padding: 7px 8px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
+    .pay-item svg { width: 28px; height: 28px; flex-shrink: 0; }
+    .close-modal { width: 100%; background: var(--gold); color: #1a0f2e; border: none; padding: 10px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <div class="title-group">
+        <h1>Gatra Nusantara</h1>
+        <span>Kesatria & Mustika Petir • Simulasi Arcade Gratis</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="soundBtn">🔊 Suara</button>
+        <button class="icon-btn" id="infoBtn">ℹ️ Panduan</button>
+      </div>
+    </div>
+    <div class="banner">
+      <div class="banner-main" id="bannerMain">Kumpulkan Minimal 8 Artefak Kembar!</div>
+      <div class="banner-sub" id="bannerSub">Artefak kembar memicu runtuhan & petir pengali</div>
+    </div>
+    <div class="stage-layout">
+      <div class="board-wrapper" id="boardWrapper">
+        <svg class="lightning-overlay" id="lightningOverlay" viewBox="0 0 360 300" preserveAspectRatio="none">
+          <defs>
+            <filter id="boltGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <polyline class="bolt-path" points="95,0 75,85 120,95 85,195 130,205 90,300" fill="none" stroke="#64dfdf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#boltGlow)" />
+          <polyline class="bolt-path" points="265,0 285,75 240,90 275,185 230,200 260,300" fill="none" stroke="#ffe699" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#boltGlow)" />
+        </svg>
+        <div class="grid-board" id="gridBoard"></div>
+      </div>
+      <div class="hero-card" id="heroCard">
+        <div class="hero-aura"></div>
+        <div class="hero-svg-wrap">
+          <svg viewBox="0 0 160 190" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe699"/><stop offset="50%" stop-color="#f5b942"/><stop offset="100%" stop-color="#b87a14"/>
+              </linearGradient>
+              <linearGradient id="armorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3b2369"/><stop offset="100%" stop-color="#1d0f38"/>
+              </linearGradient>
+              <linearGradient id="capeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#d62828"/><stop offset="100%" stop-color="#780000"/>
+              </linearGradient>
+            </defs>
+            <path d="M35 78 L15 168 L145 168 L125 78 Z" fill="url(#capeGrad)" opacity="0.9"/>
+            <path d="M42 74 L16 58 L28 92 Z" fill="url(#goldGrad)"/>
+            <path d="M118 74 L144 58 L132 92 Z" fill="url(#goldGrad)"/>
+            <path d="M48 74 L112 74 L104 148 L56 148 Z" fill="url(#armorGrad)" stroke="url(#goldGrad)" stroke-width="2.5"/>
+            <polygon points="80,88 86,102 101,104 90,114 93,129 80,121 67,129 70,114 59,104 74,102" fill="url(#goldGrad)"/>
+            <circle cx="80" cy="48" r="21" fill="#e8b88a" stroke="#b87a14" stroke-width="1.5"/>
+            <path d="M56 42 L62 16 L80 8 L98 16 L104 42 Z" fill="url(#goldGrad)" stroke="#784b00" stroke-width="1.5"/>
+            <circle cx="80" cy="24" r="4.5" fill="#64dfdf"/>
+            <ellipse cx="72" cy="48" rx="3.2" ry="2" fill="#64dfdf"/>
+            <ellipse cx="88" cy="48" rx="3.2" ry="2" fill="#64dfdf"/>
+            <path d="M71 57 Q80 53 89 57" stroke="#3a2312" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <circle cx="28" cy="116" r="13" fill="rgba(100,223,223,0.28)" stroke="#64dfdf" stroke-width="1.5"/>
+            <polyline points="29,106 24,116 31,116 26,126" fill="none" stroke="#ffe699" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M48 80 L28 112" stroke="#e8b88a" stroke-width="9" stroke-linecap="round"/>
+            <path d="M112 80 L130 115" stroke="#e8b88a" stroke-width="9" stroke-linecap="round"/>
+            <rect x="22" y="104" width="11" height="6" rx="2" fill="url(#goldGrad)"/>
+            <rect x="124" y="106" width="11" height="6" rx="2" fill="url(#goldGrad)"/>
+          </svg>
+        </div>
+        <div class="hero-speech">
+          <div class="hero-name">Arya Bima</div>
+          <div class="hero-quote" id="heroQuote">"Bangkitkan kekuatan mustika di papan!"</div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">Poin Hiburan</div><div class="stat-val" id="pointsVal">10,000</div></div>
+      <div class="stat-box"><div class="stat-label">Energi Putar</div><div class="stat-val" id="costVal">100</div></div>
+      <div class="stat-box"><div class="stat-label">Skor Putaran</div><div class="stat-val highlight" id="roundWinVal">0</div></div>
+    </div>
+    <div class="controls">
+      <button class="step-btn" id="decBtn">- Energi</button>
+      <button class="play-btn" id="spinBtn">MULAI PUTAR</button>
+      <button class="step-btn" id="incBtn">+ Energi</button>
+    </div>
+    <div class="footer-note">Game simulasi arcade orisinal murni untuk hiburan. Tanpa uang asli, deposit, atau penarikan.</div>
+  </div>
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-card">
+      <h2>Panduan & Nilai Artefak (Min. 8 Kembar)</h2>
+      <div class="pay-list" id="payList"></div>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px; line-height:1.45;">
+        • <strong>Sistem Pay-Anywhere:</strong> Munculkan 8 atau lebih artefak sama di mana saja pada papan 6x5.<br>
+        • <strong>Runtuhan Beruntun:</strong> Artefak cocok meledak dan digantikan jatuhan artefak baru.<br>
+        • <strong>Mustika Petir (2x – 50x):</strong> Menjumlahkan dan mengalikan total skor putaran.
+      </p>
+      <button class="close-modal" id="closeModalBtn">Mengerti & Lanjutkan</button>
+    </div>
+  </div>
+  <script>
+    const SVG_ART = {
+      mahkota: `<svg class="svg-sym" viewBox="0 0 64 64"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0a6"/><stop offset="100%" stop-color="#d48c1c"/></linearGradient></defs><path d="M10 48 L6 20 L22 32 L32 12 L42 32 L58 20 L54 48 Z" fill="url(#g1)" stroke="#7a4900" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="48" width="44" height="7" rx="3" fill="#f5b942" stroke="#7a4900" stroke-width="2"/><circle cx="32" cy="34" r="4.5" fill="#e63946"/><circle cx="19" cy="38" r="3" fill="#2ec4b6"/><circle cx="45" cy="38" r="3" fill="#2ec4b6"/></svg>`,
+      keris: `<svg class="svg-sym" viewBox="0 0 64 64"><path d="M46 10 C42 16, 48 22, 40 28 C32 34, 38 40, 30 46 L22 52 L18 48 L24 40 C30 32, 24 26, 32 20 C40 14, 36 10, 46 10 Z" fill="#d8e2dc" stroke="#4a5759" stroke-width="2"/><path d="M15 43 L25 53 L21 57 L11 47 Z" fill="#f5b942" stroke="#7a4900" stroke-width="1.5"/><circle cx="12" cy="54" r="4" fill="#9b2226"/></svg>`,
+      garuda: `<svg class="svg-sym" viewBox="0 0 64 64"><path d="M32 12 L40 24 L58 20 L46 36 L52 52 L32 43 L12 52 L18 36 L6 20 L24 24 Z" fill="#f5b942" stroke="#8c5308" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="31" r="7" fill="#e63946" stroke="#ffe699" stroke-width="2"/></svg>`,
+      cincin: `<svg class="svg-sym" viewBox="0 0 64 64"><circle cx="32" cy="36" r="17" fill="none" stroke="#f5b942" stroke-width="6"/><circle cx="32" cy="36" r="17" fill="none" stroke="#8c5308" stroke-width="1.5"/><polygon points="32,8 41,17 32,26 23,17" fill="#2ec4b6" stroke="#ffffff" stroke-width="1.5"/></svg>`,
+      zamrud: `<svg class="svg-sym" viewBox="0 0 64 64"><polygon points="22,10 42,10 54,24 54,42 42,54 22,54 10,42 10,24" fill="#2ec4b6" stroke="#0b524b" stroke-width="2.5"/><polygon points="25,18 39,18 46,26 46,38 39,46 25,46 18,38 18,26" fill="#80ffdb" opacity="0.65"/></svg>`,
+      delima: `<svg class="svg-sym" viewBox="0 0 64 64"><polygon points="32,8 52,28 32,56 12,28" fill="#e63946" stroke="#6b0f1a" stroke-width="2.5"/><polygon points="32,16 44,28 32,46 20,28" fill="#ff758f" opacity="0.7"/></svg>`,
+      kecubung: `<svg class="svg-sym" viewBox="0 0 64 64"><polygon points="32,10 50,22 45,50 19,50 14,22" fill="#9d4edd" stroke="#3c096c" stroke-width="2.5"/><polygon points="32,18 42,25 39,43 25,43 22,25" fill="#e0aaff" opacity="0.65"/></svg>`,
+      petir: `<svg class="svg-sym" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="rgba(100,223,223,0.22)" stroke="#64dfdf" stroke-width="2"/><polygon points="36,10 18,35 31,35 27,54 46,28 33,28" fill="#ffe699" stroke="#f5b942" stroke-width="1.5" stroke-linejoin="round"/></svg>`
+    };
+    const SYMBOLS = [
+      { id: 'mahkota', name: 'Mahkota Surya', base: 5.0, weight: 8 },
+      { id: 'keris', name: 'Keris Pusaka', base: 3.0, weight: 11 },
+      { id: 'garuda', name: 'Azimat Sayap', base: 2.0, weight: 14 },
+      { id: 'cincin', name: 'Cincin Raja', base: 1.5, weight: 16 },
+      { id: 'zamrud', name: 'Batu Zamrud', base: 1.0, weight: 20 },
+      { id: 'delima', name: 'Batu Delima', base: 0.8, weight: 22 },
+      { id: 'kecubung', name: 'Batu Kecubung', base: 0.5, weight: 25 }
+    ];
+    const MULTIPLIER_VALUES = [2, 3, 5, 8, 10, 15, 25, 50];
+    const ROWS = 5, COLS = 6, COST_STEPS = [50, 100, 200, 500, 1000];
+    let costIndex = 1, points = Number(localStorage.getItem('gatra_points')) || 10000, isSpinning = false, soundEnabled = true, board = [];
+    const boardWrapperEl = document.getElementById('boardWrapper'), lightningOverlayEl = document.getElementById('lightningOverlay');
+    const heroCardEl = document.getElementById('heroCard'), heroQuoteEl = document.getElementById('heroQuote'), gridBoardEl = document.getElementById('gridBoard');
+    const pointsValEl = document.getElementById('pointsVal'), costValEl = document.getElementById('costVal'), roundWinValEl = document.getElementById('roundWinVal');
+    const bannerMainEl = document.getElementById('bannerMain'), bannerSubEl = document.getElementById('bannerSub');
+    const spinBtn = document.getElementById('spinBtn'), decBtn = document.getElementById('decBtn'), incBtn = document.getElementById('incBtn');
+    const soundBtn = document.getElementById('soundBtn'), infoBtn = document.getElementById('infoBtn'), infoModal = document.getElementById('infoModal');
+    const closeModalBtn = document.getElementById('closeModalBtn'), payListEl = document.getElementById('payList');
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.08) {
+      if (!soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + duration);
+    }
+    function triggerLightningEffect() {
+      lightningOverlayEl.classList.remove('flash'); boardWrapperEl.classList.remove('shake-board'); heroCardEl.classList.remove('power-up');
+      void lightningOverlayEl.offsetWidth;
+      lightningOverlayEl.classList.add('flash'); boardWrapperEl.classList.add('shake-board'); heroCardEl.classList.add('power-up');
+      if (soundEnabled) { playTone(140, 'sawtooth', 0.45, 0.14); setTimeout(() => playTone(680, 'triangle', 0.28, 0.1), 60); }
+    }
+    function getRandomCell() {
+      if (Math.random() < 0.05) {
+        const mult = MULTIPLIER_VALUES[Math.floor(Math.random() * MULTIPLIER_VALUES.length)];
+        return { isMultiplier: true, mult, id: 'mult_' + mult };
+      }
+      const totalWeight = SYMBOLS.reduce((acc, s) => acc + s.weight, 0);
+      let r = Math.random() * totalWeight;
+      for (const sym of SYMBOLS) { if (r < sym.weight) return { isMultiplier: false, ...sym }; r -= sym.weight; }
+      return { isMultiplier: false, ...SYMBOLS[SYMBOLS.length - 1] };
+    }
+    function initBoard() { board = Array.from({ length: COLS }, () => Array.from({ length: ROWS }, () => getRandomCell())); renderBoard(true); }
+    function renderBoard(animateAll = false, matchedCoords = new Set(), highlightMult = false) {
+      gridBoardEl.innerHTML = '';
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const item = board[c][r], cell = document.createElement('div');
+          cell.className = 'cell';
+          if (animateAll || item?.isNew) { cell.classList.add('drop-in'); if (item) item.isNew = false; }
+          if (matchedCoords.has(`${c},${r}`)) cell.classList.add('matched');
+          if (item && item.isMultiplier) {
+            cell.classList.add('multiplier-cell');
+            if (highlightMult) cell.classList.add('multiplier-active');
+            cell.innerHTML = `${SVG_ART.petir}<div class="sym-tag">${item.mult}x</div>`;
+          } else if (item) { cell.innerHTML = SVG_ART[item.id] || ''; }
+          gridBoardEl.appendChild(cell);
+        }
+      }
+    }
+    function updateUI() {
+      const currentCost = COST_STEPS[costIndex];
+      pointsValEl.textContent = points.toLocaleString('id-ID'); costValEl.textContent = currentCost.toLocaleString('id-ID');
+      localStorage.setItem('gatra_points', points);
+      spinBtn.textContent = (points < COST_STEPS[0] && !isSpinning) ? 'RESET POIN (10.000)' : (isSpinning ? 'MEMPROSES...' : 'MULAI PUTAR');
+      spinBtn.disabled = isSpinning; decBtn.disabled = isSpinning || costIndex === 0; incBtn.disabled = isSpinning || costIndex === COST_STEPS.length - 1;
+    }
+    const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+    async function handleSpin() {
+      if (isSpinning) return;
+      if (points < COST_STEPS[0]) {
+        points = 10000; bannerMainEl.textContent = 'Poin Hiburan Diisi Ulang!'; bannerSubEl.textContent = 'Arya Bima siap bertarung kembali';
+        heroQuoteEl.textContent = '"Energi telah pulih sepenuhnya!"'; playTone(520, 'triangle', 0.25); updateUI(); return;
+      }
+      const cost = COST_STEPS[costIndex];
+      if (points < cost) { costIndex = 0; updateUI(); return; }
+      isSpinning = true; points -= cost; roundWinValEl.textContent = '0';
+      bannerMainEl.textContent = 'Memutar Artefak Nusantara...'; bannerSubEl.textContent = 'Mencari minimal 8 artefak kembar';
+      heroQuoteEl.textContent = '"Ayo kumpulkan artefak pusaka!"'; updateUI();
+      playTone(260, 'sine', 0.1); initBoard(); await sleep(360);
+      let cascadeCount = 0, baseRoundScore = 0;
+      while (true) {
+        const counts = {}, coordsMap = {};
+        for (let c = 0; c < COLS; c++) {
+          for (let r = 0; r < ROWS; r++) {
+            const item = board[c][r];
+            if (!item || item.isMultiplier) continue;
+            counts[item.id] = (counts[item.id] || 0) + 1;
+            if (!coordsMap[item.id]) coordsMap[item.id] = [];
+            coordsMap[item.id].push(`${c},${r}`);
+          }
+        }
+        const matchedIds = Object.keys(counts).filter((id) => counts[id] >= 8);
+        if (matchedIds.length === 0) break;
+        cascadeCount++; const matchedSet = new Set(); let stepScore = 0;
+        for (const id of matchedIds) {
+          const symObj = SYMBOLS.find((s) => s.id === id), qty = counts[id];
+          const qtyFactor = qty >= 12 ? 2.5 : qty >= 10 ? 1.5 : 1.0;
+          stepScore += Math.round(cost * symObj.base * qtyFactor);
+          coordsMap[id].forEach((coord) => matchedSet.add(coord));
+        }
+        baseRoundScore += stepScore; roundWinValEl.textContent = baseRoundScore.toLocaleString('id-ID');
+        bannerMainEl.textContent = `Kombo Runtuhan #${cascadeCount}! (+${stepScore.toLocaleString('id-ID')})`;
+        bannerSubEl.textContent = 'Artefak baru jatuh dari langit...'; heroQuoteEl.textContent = `"Luar biasa! Kombo ke-${cascadeCount}!"`;
+        playTone(420 + cascadeCount * 90, 'triangle', 0.18, 0.1); renderBoard(false, matchedSet); await sleep(460);
+        for (let c = 0; c < COLS; c++) {
+          const remaining = [];
+          for (let r = 0; r < ROWS; r++) if (!matchedSet.has(`${c},${r}`)) remaining.push(board[c][r]);
+          const missing = ROWS - remaining.length;
+          const newTop = Array.from({ length: missing }, () => { const cell = getRandomCell(); cell.isNew = true; return cell; });
+          board[c] = [...newTop, ...remaining];
+        }
+        renderBoard(false); await sleep(360);
+      }
+      let finalRoundScore = baseRoundScore;
+      if (baseRoundScore > 0) {
+        let totalMult = 0;
+        for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (board[c][r]?.isMultiplier) totalMult += board[c][r].mult;
+        if (totalMult > 0) {
+          triggerLightningEffect(); renderBoard(false, new Set(), true);
+          bannerMainEl.textContent = `⚡ SAMBARAN PETIR ${totalMult}x AKTIF!`; bannerSubEl.textContent = `${baseRoundScore.toLocaleString('id-ID')} × ${totalMult}x`;
+          heroQuoteEl.textContent = `"Rasakan kekuatan petir ${totalMult}x!"`; await sleep(880);
+          finalRoundScore = baseRoundScore * totalMult;
+        }
+        points += finalRoundScore; roundWinValEl.textContent = finalRoundScore.toLocaleString('id-ID');
+        bannerMainEl.textContent = `Total Skor Putaran: +${finalRoundScore.toLocaleString('id-ID')} Poin!`;
+        bannerSubEl.textContent = cascadeCount > 1 ? `Berhasil memicu ${cascadeCount}x runtuhan beruntun` : 'Putaran selesai';
+      } else {
+        bannerMainEl.textContent = 'Belum Ada 8 Artefak Kembar'; bannerSubEl.textContent = 'Tekan Mulai Putar untuk mencoba lagi';
+        heroQuoteEl.textContent = '"Tetap semangat, coba putar sekali lagi!"';
+      }
+      isSpinning = false; updateUI();
+    }
+    spinBtn.addEventListener('click', handleSpin);
+    decBtn.addEventListener('click', () => { if (costIndex > 0) { costIndex--; playTone(300, 'sine', 0.06); updateUI(); } });
+    incBtn.addEventListener('click', () => { if (costIndex < COST_STEPS.length - 1) { costIndex++; playTone(380, 'sine', 0.06); updateUI(); } });
+    soundBtn.addEventListener('click', () => { soundEnabled = !soundEnabled; soundBtn.textContent = soundEnabled ? '🔊 Suara' : '🔇 Bisu'; });
+    infoBtn.addEventListener('click', () => infoModal.classList.add('open'));
+    closeModalBtn.addEventListener('click', () => infoModal.classList.remove('open'));
+    infoModal.addEventListener('click', (e) => { if (e.target === infoModal) infoModal.classList.remove('open'); });
+    payListEl.innerHTML = SYMBOLS.map((s) => `<div class="pay-item">${SVG_ART[s.id]}<div><strong>${s.name}</strong><br><span style="color:var(--gold)">Dasar ${s.base}x</span></div></div>`).join('');
+    initBoard(); updateUI();
+  </script>
+</body>
+</html>
