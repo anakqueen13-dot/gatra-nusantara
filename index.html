@@ -3,145 +3,172 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gatra Nusantara — Kesatria, Scatter & Mustika Petir</title>
+  <title>Gatra Nusantara — Kerajaan Langit & Mustika Petir</title>
   <style>
     :root {
-      --bg-dark: #0e0718;
-      --bg-panel: #1b102e;
-      --gold: #f5b942;
-      --gold-bright: #ffe699;
-      --crimson: #e63946;
-      --emerald: #2ec4b6;
+      --gold-light: #fff3b0;
+      --gold-main: #f5b942;
+      --gold-dark: #8c5308;
+      --royal-purple: #261142;
+      --royal-dark: #130724;
       --cyan-bolt: #64dfdf;
       --scatter-pink: #ff4d8d;
-      --text-main: #f8f5ff;
-      --text-muted: #b8a9d6;
-      --border-gold: rgba(245, 185, 66, 0.38);
+      --text-main: #ffffff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 15%, #2e1754 0%, var(--bg-dark) 80%);
       color: var(--text-main);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px;
       overflow-x: hidden;
-      transition: background 0.5s ease;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(125, 211, 252, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.25) 0%, transparent 40%),
+        linear-gradient(180deg, #1d4ed8 0%, #312e81 38%, #1e1b4b 72%, #0f071c 100%);
+      transition: filter 0.5s ease;
     }
     body.free-mode {
-      background: radial-gradient(circle at 50% 15%, #591135 0%, #14051d 82%);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(251, 113, 133, 0.42) 0%, transparent 50%),
+        linear-gradient(180deg, #701a75 0%, #4c0519 48%, #14041c 100%);
     }
-    .app-container { width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 10px; }
-    .header {
-      display: flex; justify-content: space-between; align-items: center;
-      background: var(--bg-panel); border: 1px solid var(--border-gold);
-      border-radius: 14px; padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.45);
-    }
-    .title-group h1 { font-size: 1.05rem; letter-spacing: 0.6px; color: var(--gold); text-transform: uppercase; }
-    .title-group span { font-size: 0.72rem; color: var(--text-muted); display: block; }
-    .header-actions { display: flex; gap: 8px; }
-    .icon-btn {
-      background: rgba(255,255,255,0.08); border: 1px solid var(--border-gold);
-      color: var(--gold-bright); border-radius: 10px; padding: 6px 10px;
-      font-size: 0.78rem; font-weight: 600; cursor: pointer;
-    }
-    .icon-btn:active { transform: scale(0.95); }
 
-    .bonus-bar {
-      display: none;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
+    .sky-bg-decor {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.45;
+    }
+
+    .game-shell {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1120px;
+      padding: 8px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+
+    .top-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      background: linear-gradient(90deg, rgba(255, 77, 141, 0.25), rgba(245, 185, 66, 0.25));
-      border: 1.5px solid var(--scatter-pink);
-      border-radius: 12px;
-      padding: 8px 12px;
-      box-shadow: 0 0 18px rgba(255, 77, 141, 0.35);
+      gap: 8px;
     }
-    .bonus-bar.active { display: grid; }
-    .bonus-item { text-align: center; }
-    .bonus-label { font-size: 0.64rem; text-transform: uppercase; color: #ffb3cf; font-weight: 700; }
-    .bonus-value { font-size: 1.05rem; font-weight: 900; color: var(--gold-bright); }
-    .auto-bonus-btn {
-      background: rgba(14, 7, 24, 0.75);
-      border: 1.5px solid var(--gold-bright);
-      color: var(--gold-bright);
+    .top-badge-left {
+      font-size: 0.72rem; font-weight: 800; color: var(--gold-light);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      letter-spacing: 0.5px;
+    }
+    .tumble-banner {
+      background: linear-gradient(180deg, #4c1d95 0%, #2e1065 100%);
+      border: 2px solid var(--gold-main);
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
+      padding: 4px 26px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.7), inset 0 1px 2px rgba(255,255,255,0.3);
+      min-width: 230px;
     }
-    .auto-bonus-btn.running {
-      background: linear-gradient(180deg, #2ec4b6 0%, #168aad 100%);
-      border-color: #ffffff;
-      color: #09151e;
-      box-shadow: 0 0 14px rgba(46, 196, 182, 0.65);
+    .tumble-title {
+      font-size: 0.66rem; font-weight: 900; color: var(--gold-light);
+      letter-spacing: 1.2px; text-transform: uppercase;
+    }
+    .tumble-amount {
+      font-size: 1.15rem; font-weight: 900; color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+    }
+    .top-badge-right {
+      text-align: right; font-size: 0.7rem; font-weight: 800; color: #e2e8f0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
     }
 
-    .stage-layout { display: grid; grid-template-columns: 1fr 195px; gap: 12px; align-items: stretch; }
-    @media (max-width: 680px) {
-      .stage-layout { grid-template-columns: 1fr; }
-      .hero-card { flex-direction: row !important; padding: 8px 12px !important; justify-content: space-between !important; }
-      .hero-svg-wrap { width: 78px !important; height: 78px !important; }
-      .hero-speech { flex: 1; text-align: left !important; margin-left: 10px; }
+    .main-arena {
+      display: grid;
+      grid-template-columns: 175px 1fr 225px;
+      gap: 10px;
+      align-items: center;
     }
-    .hero-card {
-      background: radial-gradient(circle at 50% 25%, #361c63 0%, #150a26 100%);
-      border: 1.5px solid var(--border-gold); border-radius: 16px; padding: 12px 10px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      position: relative; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+
+    .left-hud {
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .hero-aura {
-      position: absolute; width: 155px; height: 155px;
-      background: radial-gradient(circle, rgba(245,185,66,0.32) 0%, transparent 70%);
-      top: 15%; pointer-events: none; transition: transform 0.4s ease;
+    .shield-box {
+      background: radial-gradient(circle at 50% 30%, #3b1d6e 0%, #180933 100%);
+      border: 2.5px solid var(--gold-main);
+      border-radius: 18px;
+      padding: 8px 6px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.65), inset 0 0 14px rgba(245,185,66,0.28);
+      position: relative;
     }
-    .hero-card.power-up .hero-aura {
-      transform: scale(1.7);
-      background: radial-gradient(circle, rgba(100,223,223,0.55) 0%, rgba(245,185,66,0.28) 55%, transparent 75%);
+    .shield-label {
+      font-size: 0.68rem; font-weight: 900; color: #5eead4;
+      text-transform: uppercase; line-height: 1.15;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
     }
-    .hero-svg-wrap {
-      width: 160px; height: 185px; display: flex; align-items: center; justify-content: center;
-      animation: heroFloat 3.2s ease-in-out infinite; z-index: 2;
-      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.65));
+    .shield-val {
+      font-size: 1.65rem; font-weight: 900; color: var(--gold-light);
+      text-shadow: 0 3px 6px rgba(0,0,0,0.9);
+      margin-top: 2px;
     }
-    .hero-card.power-up .hero-svg-wrap { animation: heroStrike 0.45s ease-in-out 2; }
-    @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    @keyframes heroStrike {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      35% { transform: scale(1.08) rotate(-3deg); }
-      70% { transform: scale(1.08) rotate(3deg); }
+    .auto-toggle-mini {
+      margin-top: 5px;
+      background: linear-gradient(180deg, #ff75a0 0%, #be185d 100%);
+      border: 1px solid #fff3b0;
+      color: #ffffff;
+      font-size: 0.66rem; font-weight: 800;
+      padding: 4px 8px; border-radius: 8px; cursor: pointer; width: 100%;
     }
-    .hero-speech {
-      background: rgba(0,0,0,0.5); border: 1px solid rgba(245,185,66,0.35);
-      border-radius: 10px; padding: 8px; text-align: center; z-index: 2; width: 100%;
+    .auto-toggle-mini.active {
+      background: linear-gradient(180deg, #2ec4b6 0%, #0f766e 100%);
     }
-    .hero-name { font-size: 0.72rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; }
-    .hero-quote { font-size: 0.74rem; color: var(--text-main); margin-top: 3px; line-height: 1.3; }
-    .banner {
-      background: linear-gradient(90deg, rgba(245,185,66,0.14), rgba(46,196,182,0.14));
-      border: 1px solid var(--border-gold); border-radius: 12px; padding: 8px 12px;
-      text-align: center; min-height: 46px; display: flex; flex-direction: column; justify-content: center;
+
+    .history-panel {
+      background: linear-gradient(180deg, rgba(28, 12, 52, 0.92) 0%, rgba(14, 5, 28, 0.95) 100%);
+      border: 2px solid var(--gold-main);
+      border-radius: 12px;
+      padding: 6px;
+      min-height: 125px;
+      display: flex; flex-direction: column; gap: 4px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.65);
     }
-    .banner-main { font-size: 0.92rem; font-weight: 700; color: var(--gold-bright); }
-    .banner-sub { font-size: 0.74rem; color: var(--text-muted); }
-    .board-wrapper {
-      position: relative; background: linear-gradient(180deg, #1b0f30 0%, #10061f 100%);
-      border: 2px solid var(--gold); border-radius: 16px; padding: 8px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.7), inset 0 0 28px rgba(245,185,66,0.16); overflow: hidden;
+    .history-header {
+      font-size: 0.62rem; font-weight: 800; color: var(--gold-light);
+      text-align: center; border-bottom: 1px solid rgba(245,185,66,0.3); padding-bottom: 3px;
     }
-    body.free-mode .board-wrapper {
-      border-color: var(--scatter-pink);
-      box-shadow: 0 10px 30px rgba(255, 77, 141, 0.35), inset 0 0 24px rgba(255, 77, 141, 0.22);
+    .history-list {
+      display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem;
     }
-    .board-wrapper.shake-board { animation: boardShake 0.42s ease-in-out; }
+    .history-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.06); border-radius: 6px; padding: 3px 6px;
+      animation: fadeInRow 0.25s ease;
+    }
+    @keyframes fadeInRow { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+    .history-row svg { width: 18px; height: 18px; }
+    .history-qty { color: #cbd5e1; font-weight: 800; }
+    .history-pts { color: var(--gold-light); font-weight: 900; }
+
+    .board-frame {
+      position: relative;
+      background: linear-gradient(180deg, #321659 0%, #1c0a36 100%);
+      border: 4px solid var(--gold-main);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow:
+        0 0 0 2px #5c3700,
+        0 14px 35px rgba(0,0,0,0.85),
+        inset 0 0 30px rgba(0,0,0,0.75);
+    }
+    .board-frame::before, .board-frame::after {
+      content: "❖";
+      position: absolute; top: -13px;
+      color: var(--gold-light); font-size: 1.1rem;
+      text-shadow: 0 2px 4px #000;
+    }
+    .board-frame::before { left: 12px; }
+    .board-frame::after { right: 12px; }
+
+    .board-frame.shake-board { animation: boardShake 0.42s ease-in-out; }
     @keyframes boardShake {
       0%, 100% { transform: translate(0, 0); }
       20% { transform: translate(-4px, 3px); }
@@ -149,461 +176,484 @@
       60% { transform: translate(-3px, -2px); }
       80% { transform: translate(3px, 2px); }
     }
+
+    .grid-board {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 5px;
+      aspect-ratio: 6 / 5;
+      position: relative;
+      z-index: 4;
+    }
+    .cell {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.28) 100%);
+      border: 1px solid rgba(245, 185, 66, 0.14);
+      border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; padding: 2px;
+      transition: transform 0.22s ease;
+    }
+    .cell.drop-in { animation: dropAnim 0.3s cubic-bezier(0.22,1,0.36,1); }
+    @keyframes dropAnim { 0% { transform: translateY(-35px) scale(0.86); opacity: 0.2; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+
+    .cell.matched {
+      border: 2.5px solid #fff3b0;
+      background: radial-gradient(circle, rgba(255, 230, 128, 0.42) 0%, rgba(245, 158, 11, 0.2) 100%);
+      box-shadow: 0 0 18px #fbbf24, inset 0 0 12px #fef08a;
+      animation: glowWinCell 0.55s ease forwards;
+      z-index: 6;
+    }
+    @keyframes glowWinCell {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(0.1); opacity: 0; }
+    }
+
+    .floating-win-pop {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; z-index: 15; opacity: 0;
+    }
+    .floating-win-pop.show { animation: popScoreFloat 0.75s ease-out forwards; }
+    .floating-win-pop span {
+      font-size: 2.3rem; font-weight: 900; color: #ffffff;
+      text-shadow: 0 3px 0 #78350f, 0 0 18px #fbbf24, 0 6px 14px rgba(0,0,0,0.95);
+      letter-spacing: 0.5px;
+    }
+    @keyframes popScoreFloat {
+      0% { opacity: 0; transform: scale(0.6) translateY(10px); }
+      30% { opacity: 1; transform: scale(1.12) translateY(0); }
+      80% { opacity: 1; transform: scale(1) translateY(-6px); }
+      100% { opacity: 0; transform: scale(0.95) translateY(-16px); }
+    }
+
+    .cell.multiplier-cell {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), rgba(15, 23, 42, 0.85));
+      border: 1.5px solid var(--cyan-bolt);
+      box-shadow: 0 0 14px rgba(100,223,223,0.55);
+    }
+    .cell.multiplier-active { animation: pulseMult 0.5s ease-in-out 2; }
+    @keyframes pulseMult { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); box-shadow: 0 0 26px var(--cyan-bolt); } }
+
+    .cell.scatter-cell {
+      background: linear-gradient(180deg, #991b1b 0%, #450a0a 100%);
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 0 16px rgba(245, 185, 66, 0.7);
+    }
+    .cell.scatter-trigger { animation: pulseScatter 0.5s ease-in-out 3; }
+    @keyframes pulseScatter { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); box-shadow: 0 0 26px #fde047; } }
+
+    .svg-sym {
+      width: 86%; height: 86%; max-width: 64px; max-height: 64px;
+      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.78));
+    }
+    .sym-tag {
+      position: absolute; bottom: 3px;
+      font-size: 0.62rem; font-weight: 900; color: #09131d;
+      background: linear-gradient(180deg, #ffffff 0%, var(--cyan-bolt) 100%);
+      padding: 1px 6px; border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+    .sym-tag.scatter-tag {
+      background: linear-gradient(180deg, #fef08a 0%, #d97706 100%);
+      color: #270903; border: 1px solid #fffbeb;
+      font-size: 0.58rem; letter-spacing: 0.5px;
+    }
+
     .lightning-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; opacity: 0; }
     .lightning-overlay.flash { animation: boltFlash 0.65s ease-out forwards; }
     @keyframes boltFlash {
-      0% { opacity: 1; background: rgba(100,223,223,0.25); }
-      25% { opacity: 0.4; background: transparent; }
+      0% { opacity: 1; background: rgba(100,223,223,0.28); }
       45% { opacity: 1; background: rgba(255,230,153,0.22); }
       100% { opacity: 0; background: transparent; }
     }
-    .bolt-path { stroke-dasharray: 420; stroke-dashoffset: 420; }
-    .lightning-overlay.flash .bolt-path { animation: drawBolt 0.45s ease-out forwards; }
-    @keyframes drawBolt { to { stroke-dashoffset: 0; } }
-    .grid-board {
-      display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1fr);
-      gap: 6px; aspect-ratio: 6 / 5; position: relative; z-index: 5;
+
+    .right-hero-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      height: 100%; position: relative;
     }
-    .cell {
-      background: linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(12,6,24,0.55) 100%);
-      border: 1px solid rgba(255,255,255,0.1);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.12), 0 3px 6px rgba(0,0,0,0.4);
-      border-radius: 11px; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; position: relative; padding: 3px;
-      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), opacity 0.25s ease;
+    .game-logo-emblem {
+      text-align: center;
+      background: radial-gradient(ellipse at center, rgba(30, 10, 60, 0.75) 0%, transparent 75%);
+      padding: 4px 6px;
     }
-    .cell.drop-in { animation: dropAnim 0.32s cubic-bezier(0.22,1,0.36,1); }
-    @keyframes dropAnim { 0% { transform: translateY(-35px) scale(0.85); opacity: 0.2; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
-    .cell.matched {
-      animation: popMatch 0.42s ease forwards; background: rgba(245,185,66,0.35);
-      border-color: var(--gold-bright); box-shadow: 0 0 18px rgba(245,185,66,0.8);
+    .logo-top {
+      font-size: 1.35rem; font-weight: 900; letter-spacing: 1px;
+      background: linear-gradient(180deg, #ffffff 0%, #fde047 50%, #d97706 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 3px rgba(0,0,0,0.95));
+      line-height: 1;
     }
-    @keyframes popMatch { 0% { transform: scale(1); } 45% { transform: scale(1.16); } 100% { transform: scale(0); opacity: 0; } }
-    .cell.multiplier-cell {
-      background: radial-gradient(circle, rgba(100,223,223,0.32), rgba(14,28,48,0.85));
-      border: 1.5px solid var(--cyan-bolt); box-shadow: 0 0 14px rgba(100,223,223,0.5);
+    .logo-sub {
+      font-size: 1.25rem; font-weight: 900; font-style: italic;
+      background: linear-gradient(180deg, #67e8f9 0%, #06b6d4 55%, #0e7490 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 3px rgba(0,0,0,0.95));
+      line-height: 1.1;
     }
-    .cell.multiplier-active { animation: pulseMult 0.55s ease-in-out 2; }
-    @keyframes pulseMult { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); box-shadow: 0 0 24px var(--cyan-bolt); } }
-    .cell.scatter-cell {
-      background: radial-gradient(circle, rgba(255,77,141,0.38), rgba(45,10,30,0.85));
-      border: 1.5px solid var(--scatter-pink); box-shadow: 0 0 15px rgba(255,77,141,0.6);
+    .hero-figure-wrap {
+      width: 215px; height: 270px;
+      display: flex; align-items: flex-end; justify-content: center;
+      animation: heroBreath 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.85));
     }
-    .cell.scatter-trigger { animation: pulseScatter 0.5s ease-in-out 3; }
-    @keyframes pulseScatter { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.24); box-shadow: 0 0 26px var(--scatter-pink); } }
-    .svg-sym {
-      width: 82%; height: 82%; max-width: 50px; max-height: 50px;
-      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.72));
+    .right-hero-col.power-up .hero-figure-wrap { animation: heroStrike 0.45s ease-in-out 2; }
+    @keyframes heroBreath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes heroStrike {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); filter: drop-shadow(0 0 22px #64dfdf); }
     }
-    .sym-tag {
-      font-size: 0.58rem; font-weight: 900; color: #09131d;
-      background: linear-gradient(180deg, #ffffff 0%, var(--cyan-bolt) 100%);
-      padding: 1px 6px; border-radius: 6px; margin-top: -2px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.6); letter-spacing: 0.3px;
+
+    .bottom-hud {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, rgba(15, 7, 30, 0.88) 0%, rgba(8, 3, 18, 0.96) 100%);
+      border-top: 1.5px solid rgba(245, 185, 66, 0.4);
+      border-radius: 14px;
+      padding: 6px 14px;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.6);
     }
-    .sym-tag.scatter-tag {
-      background: linear-gradient(180deg, #ffe699 0%, #ff4d8d 100%);
-      color: #1f0310;
+    .hud-left-controls {
+      display: flex; align-items: center; gap: 10px;
     }
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-box { background: var(--bg-panel); border: 1px solid var(--border-gold); border-radius: 12px; padding: 8px 10px; text-align: center; }
-    .stat-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; }
-    .stat-val { font-size: 0.98rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
-    .stat-val.highlight { color: var(--emerald); }
-    .controls { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 8px; align-items: center; }
-    .step-btn {
-      background: var(--bg-panel); border: 1px solid var(--border-gold); color: var(--text-main);
-      border-radius: 12px; height: 52px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    .round-icon-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.12); border: 1.5px solid var(--gold-main);
+      color: var(--gold-light); font-weight: 900; font-size: 0.9rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
-    .step-btn:disabled, .play-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .play-btn {
-      background: linear-gradient(180deg, #ffd166 0%, #e09f1f 100%); color: #1b0e2e; border: none;
-      border-radius: 14px; height: 56px; font-size: 1.02rem; font-weight: 900; letter-spacing: 0.6px;
-      cursor: pointer; box-shadow: 0 5px 18px rgba(245,185,66,0.4); transition: transform 0.12s ease;
+    .credit-bet-stack {
+      display: flex; flex-direction: column; gap: 1px;
     }
-    body.free-mode .play-btn {
-      background: linear-gradient(180deg, #ff75a0 0%, #d92662 100%);
+    .cb-line { font-size: 0.78rem; font-weight: 800; color: #e2e8f0; }
+    .cb-line span { color: var(--gold-light); font-weight: 900; margin-left: 4px; }
+
+    .hud-center-win { text-align: center; }
+    .win-big-text {
+      font-size: 1.25rem; font-weight: 900; color: var(--gold-light);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+    }
+    .win-sub-text {
+      font-size: 0.74rem; font-weight: 700; color: #cbd5e1;
+    }
+
+    .hud-right-spin {
+      display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+    }
+    .circle-step-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: radial-gradient(circle, #3b1d6e 0%, #170930 100%);
+      border: 2px solid var(--gold-main); color: #ffffff;
+      font-size: 1.25rem; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.7);
+    }
+    .circle-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .main-spin-orb {
+      width: 66px; height: 66px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fef08a 0%, #f59e0b 55%, #92400e 100%);
+      border: 3px solid #ffffff;
+      color: #1e0a3c; font-weight: 900; font-size: 0.78rem;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px rgba(245, 185, 66, 0.75), inset 0 2px 4px #ffffff;
+      transition: transform 0.12s ease;
+    }
+    body.free-mode .main-spin-orb {
+      background: radial-gradient(circle at 35% 30%, #fbcfe8 0%, #ec4899 55%, #831843 100%);
       color: #ffffff;
-      box-shadow: 0 5px 18px rgba(255, 77, 141, 0.5);
+      box-shadow: 0 0 22px rgba(236, 72, 153, 0.85);
     }
-    .play-btn:active:not(:disabled) { transform: scale(0.96); }
-    .footer-note { text-align: center; font-size: 0.68rem; color: var(--text-muted); }
+    .main-spin-orb:active:not(:disabled) { transform: scale(0.93); }
+    .main-spin-orb:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    @media (max-width: 820px) {
+      .main-arena { grid-template-columns: 1fr; }
+      .left-hud { flex-direction: row; justify-content: space-between; }
+      .shield-box { flex: 1; padding: 6px; }
+      .history-panel { display: none; }
+      .right-hero-col { flex-direction: row; justify-content: space-around; height: auto; }
+      .hero-figure-wrap { width: 110px; height: 120px; }
+      .bottom-hud { grid-template-columns: 1fr; text-align: center; gap: 6px; }
+      .hud-left-controls, .hud-right-spin { justify-content: center; }
+    }
+
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(10,6,18,0.84); display: none;
+      position: fixed; inset: 0; background: rgba(10,6,18,0.86); display: none;
       align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-card { background: var(--bg-panel); border: 1px solid var(--gold); border-radius: 16px; padding: 18px; width: 100%; max-width: 420px; }
-    .modal-card h2 { color: var(--gold); font-size: 1.02rem; margin-bottom: 10px; }
-    .pay-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; font-size: 0.78rem; }
-    .pay-item { background: rgba(255,255,255,0.05); padding: 7px 8px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
+    .modal-card { background: #1e0e38; border: 2px solid var(--gold-main); border-radius: 16px; padding: 18px; width: 100%; max-width: 440px; }
+    .modal-card h2 { color: var(--gold-light); font-size: 1.02rem; margin-bottom: 10px; }
+    .pay-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; font-size: 0.78rem; }
+    .pay-item { background: rgba(255,255,255,0.06); padding: 6px 8px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
     .pay-item svg { width: 32px; height: 32px; flex-shrink: 0; }
-    .close-modal { width: 100%; background: var(--gold); color: #1a0f2e; border: none; padding: 10px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+    .close-modal { width: 100%; background: var(--gold-main); color: #1a0f2e; border: none; padding: 10px; border-radius: 10px; font-weight: 900; cursor: pointer; }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <div class="header">
-      <div class="title-group">
-        <h1>Gatra Nusantara</h1>
-        <span>Kesatria, Scatter & Mustika Petir • Simulasi Gratis</span>
+  <svg class="sky-bg-decor" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+    <rect x="70" y="90" width="46" height="520" fill="#0f172a"/>
+    <rect x="60" y="80" width="66" height="18" fill="#1e293b"/>
+    <rect x="1080" y="90" width="46" height="520" fill="#0f172a"/>
+    <rect x="1070" y="80" width="66" height="18" fill="#1e293b"/>
+    <path d="M0 620 Q300 540 600 610 T1200 580 L1200 700 L0 700 Z" fill="#090d16"/>
+  </svg>
+
+  <div class="game-shell">
+    <div class="top-bar">
+      <div class="top-badge-left">SIMULASI ARCADE GRATIS • TANPA UANG ASLI</div>
+      <div class="tumble-banner">
+        <div class="tumble-title" id="tumbleTitle">SKOR RUNTUHAN</div>
+        <div class="tumble-amount" id="tumbleAmount">0</div>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="soundBtn">🔊 Suara</button>
-        <button class="icon-btn" id="infoBtn">ℹ️ Panduan</button>
-      </div>
+      <div class="top-badge-right">GATRA NUSANTARA</div>
     </div>
 
-    <div class="bonus-bar" id="bonusBar">
-      <div class="bonus-item">
-        <div class="bonus-label">Sisa Putaran</div>
-        <div class="bonus-value" id="freeSpinsLeftVal">0</div>
-      </div>
-      <div class="bonus-item">
-        <div class="bonus-label">Pengali Kumulatif</div>
-        <div class="bonus-value" id="cumMultVal">0x</div>
-      </div>
-      <button class="auto-bonus-btn" id="autoBonusBtn">⚡ Auto Gratis: OFF</button>
-    </div>
+    <div class="main-arena">
+      <div class="left-hud">
+        <div class="shield-box">
+          <div class="shield-label">TOTAL<br>PENGALI</div>
+          <div class="shield-val" id="totalMultVal">0x</div>
+        </div>
 
-    <div class="banner">
-      <div class="banner-main" id="bannerMain">Kumpulkan Minimal 8 Artefak Kembar!</div>
-      <div class="banner-sub" id="bannerSub">4+ Pusaka Cakra (Scatter) memicu 15 Putaran Gratis</div>
-    </div>
+        <div class="shield-box">
+          <div class="shield-label">PUTARAN<br>GRATIS</div>
+          <div class="shield-val" id="freeSpinsVal">0</div>
+          <button class="auto-toggle-mini" id="autoBonusBtn" style="display:none;">⚡ AUTO: OFF</button>
+        </div>
 
-    <div class="stage-layout">
-      <div class="board-wrapper" id="boardWrapper">
+        <div class="history-panel">
+          <div class="history-header">RIWAYAT KOMBO</div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </div>
+
+      <div class="board-frame" id="boardFrame">
         <svg class="lightning-overlay" id="lightningOverlay" viewBox="0 0 360 300" preserveAspectRatio="none">
-          <defs>
-            <filter id="boltGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-          </defs>
-          <polyline class="bolt-path" points="95,0 75,85 120,95 85,195 130,205 90,300" fill="none" stroke="#64dfdf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#boltGlow)" />
-          <polyline class="bolt-path" points="265,0 285,75 240,90 275,185 230,200 260,300" fill="none" stroke="#ffe699" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#boltGlow)" />
+          <polyline points="95,0 75,85 120,95 85,195 130,205 90,300" fill="none" stroke="#64dfdf" stroke-width="5" stroke-linecap="round"/>
+          <polyline points="265,0 285,75 240,90 275,185 230,200 260,300" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
         </svg>
+        <div class="floating-win-pop" id="floatingWinPop"><span id="floatingWinText">+0</span></div>
         <div class="grid-board" id="gridBoard"></div>
       </div>
-      <div class="hero-card" id="heroCard">
-        <div class="hero-aura"></div>
-        <div class="hero-svg-wrap">
-          <!-- Ilustrasi Realistis Berdimensi Kesatria Arya Bima -->
-          <svg viewBox="0 0 180 210" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+
+      <div class="right-hero-col" id="heroCol">
+        <div class="game-logo-emblem">
+          <div class="logo-top">GATRA</div>
+          <div class="logo-sub">NUSANTARA</div>
+        </div>
+
+        <div class="hero-figure-wrap">
+          <svg viewBox="0 0 210 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="realGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fff3b0"/>
-                <stop offset="35%" stop-color="#f5b942"/>
-                <stop offset="75%" stop-color="#b8740e"/>
-                <stop offset="100%" stop-color="#6e4200"/>
+              <linearGradient id="gArmorGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff8cc"/>
+                <stop offset="40%" stop-color="#f5b942"/>
+                <stop offset="80%" stop-color="#b45309"/>
+                <stop offset="100%" stop-color="#451a03"/>
               </linearGradient>
-              <linearGradient id="realSteel" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#523787"/>
-                <stop offset="50%" stop-color="#29174d"/>
-                <stop offset="100%" stop-color="#120826"/>
-              </linearGradient>
-              <radialGradient id="skinGrad" cx="45%" cy="38%" r="55%">
-                <stop offset="0%" stop-color="#f5cba7"/>
-                <stop offset="65%" stop-color="#d49a6a"/>
-                <stop offset="100%" stop-color="#9e6438"/>
+              <radialGradient id="gHeroSkin" cx="45%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#fed7aa"/>
+                <stop offset="60%" stop-color="#d97706"/>
+                <stop offset="100%" stop-color="#7c2d12"/>
               </radialGradient>
-              <linearGradient id="royalCape" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#c1121f"/>
-                <stop offset="60%" stop-color="#780000"/>
-                <stop offset="100%" stop-color="#3d0000"/>
+              <linearGradient id="gHeroCape" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#dc2626"/>
+                <stop offset="60%" stop-color="#7f1d1d"/>
+                <stop offset="100%" stop-color="#3b0764"/>
               </linearGradient>
-              <radialGradient id="orbLightning" cx="50%" cy="50%" r="50%">
+              <radialGradient id="gFistAura" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="40%" stop-color="#64dfdf"/>
-                <stop offset="100%" stop-color="rgba(100,223,223,0)"/>
+                <stop offset="45%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="rgba(56,189,248,0)"/>
               </radialGradient>
             </defs>
-            <!-- Jubah Kerajaan Berlipat -->
-            <path d="M40 86 Q18 140 12 192 L168 192 Q162 140 140 86 Z" fill="url(#royalCape)"/>
-            <path d="M48 92 Q35 145 32 192 L65 192 Q62 145 64 92 Z" fill="rgba(0,0,0,0.28)"/>
-            <path d="M132 92 Q145 145 148 192 L115 192 Q118 145 116 92 Z" fill="rgba(0,0,0,0.28)"/>
-            <!-- Lengan Berotot & Gelang Emas -->
-            <path d="M46 92 C32 108, 26 122, 30 136" stroke="url(#skinGrad)" stroke-width="14" stroke-linecap="round" fill="none"/>
-            <path d="M134 92 C148 108, 154 122, 150 136" stroke="url(#skinGrad)" stroke-width="14" stroke-linecap="round" fill="none"/>
-            <rect x="22" y="122" width="16" height="8" rx="3" fill="url(#realGold)" stroke="#5c3700" stroke-width="1"/>
-            <rect x="142" y="122" width="16" height="8" rx="3" fill="url(#realGold)" stroke="#5c3700" stroke-width="1"/>
-            <!-- Pelindung Bahu Ukiran Garuda -->
-            <path d="M48 82 L16 68 L26 102 L52 98 Z" fill="url(#realGold)" stroke="#5c3700" stroke-width="1.5"/>
-            <path d="M132 82 L164 68 L154 102 L128 98 Z" fill="url(#realGold)" stroke="#5c3700" stroke-width="1.5"/>
-            <!-- Zirah Dada Berlapis -->
-            <path d="M50 82 L130 82 L120 166 L60 166 Z" fill="url(#realSteel)" stroke="url(#realGold)" stroke-width="3"/>
-            <path d="M62 94 L118 94 L112 152 L68 152 Z" fill="none" stroke="rgba(255,230,153,0.35)" stroke-width="1.2"/>
-            <!-- Medali Surya di Dada -->
-            <circle cx="90" cy="122" r="18" fill="url(#realGold)" stroke="#5c3700" stroke-width="1.5"/>
-            <circle cx="90" cy="122" r="10" fill="#e63946" stroke="#fff3b0" stroke-width="1.5"/>
-            <circle cx="87" cy="119" r="3" fill="#ffffff" opacity="0.75"/>
-            <!-- Sabuk Kerajaan -->
-            <rect x="58" y="160" width="64" height="12" rx="4" fill="url(#realGold)" stroke="#5c3700" stroke-width="1.5"/>
-            <rect x="82" y="158" width="16" height="16" rx="3" fill="#2ec4b6" stroke="#fff3b0" stroke-width="1.5"/>
-            <!-- Leher & Kepala -->
-            <rect x="81" y="68" width="18" height="16" rx="4" fill="url(#skinGrad)"/>
-            <path d="M67 46 C67 30, 113 30, 113 46 C113 64, 102 74, 90 74 C78 74, 67 64, 67 46 Z" fill="url(#skinGrad)" stroke="#7a4922" stroke-width="1.2"/>
-            <!-- Alis Tegas & Mata Bercahaya Petir -->
-            <path d="M74 47 L84 49" stroke="#2b1708" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M106 47 L96 49" stroke="#2b1708" stroke-width="2.5" stroke-linecap="round"/>
-            <ellipse cx="79" cy="52" rx="3.8" ry="2.2" fill="#ffffff"/>
-            <circle cx="79" cy="52" r="2" fill="#00b4d8"/>
-            <ellipse cx="101" cy="52" rx="3.8" ry="2.2" fill="#ffffff"/>
-            <circle cx="101" cy="52" r="2" fill="#00b4d8"/>
-            <!-- Hidung & Rahang -->
-            <path d="M90 50 L88 58 L92 59" stroke="#8c542b" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-            <path d="M82 64 Q90 66 98 64" stroke="#5c3214" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <!-- Mahkota Kuluk Kerajaan Nusantara -->
-            <path d="M64 42 L68 18 L80 24 L90 8 L100 24 L112 18 L116 42 Z" fill="url(#realGold)" stroke="#5c3700" stroke-width="1.6" stroke-linejoin="round"/>
-            <rect x="64" y="38" width="52" height="6" rx="2" fill="#fff3b0" stroke="#5c3700" stroke-width="1.2"/>
-            <polygon points="90,22 95,29 90,36 85,29" fill="#64dfdf" stroke="#ffffff" stroke-width="1"/>
-            <!-- Bola Petir di Tangan Kiri -->
-            <circle cx="28" cy="142" r="20" fill="url(#orbLightning)"/>
-            <polygon points="31,129 22,143 29,143 25,156 36,141 29,141" fill="#ffffff" stroke="#0077b6" stroke-width="0.8"/>
+            <path d="M52 104 Q24 175 18 250 L192 250 Q186 175 158 104 Z" fill="url(#gHeroCape)"/>
+            <path d="M58 110 C38 118, 28 134, 34 150 C38 158, 48 152, 46 138" stroke="url(#gHeroSkin)" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <circle cx="42" cy="134" r="24" fill="url(#gFistAura)"/>
+            <circle cx="42" cy="134" r="11" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.5"/>
+            <path d="M152 110 C172 128, 178 152, 172 174" stroke="url(#gHeroSkin)" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <rect x="162" y="156" width="18" height="10" rx="3" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.2"/>
+            <path d="M62 96 L26 82 L38 122 L66 116 Z" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.6"/>
+            <path d="M148 96 L184 82 L172 122 L144 116 Z" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.6"/>
+            <path d="M66 96 L144 96 L134 176 L76 176 Z" fill="url(#gHeroSkin)" stroke="#7c2d12" stroke-width="1.5"/>
+            <polygon points="105,108 112,124 130,126 116,138 120,155 105,146 90,155 94,138 80,126 98,124" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.4"/>
+            <circle cx="105" cy="133" r="6" fill="#06b6d4" stroke="#ffffff" stroke-width="1.2"/>
+            <path d="M72 174 L138 174 L148 250 L62 250 Z" fill="#451a03" stroke="url(#gArmorGold)" stroke-width="2"/>
+            <path d="M92 174 L118 174 L124 250 L86 250 Z" fill="#991b1b" stroke="url(#gArmorGold)" stroke-width="1.5"/>
+            <rect x="70" y="168" width="70" height="14" rx="4" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.5"/>
+            <rect x="95" y="80" width="20" height="18" rx="4" fill="url(#gHeroSkin)"/>
+            <path d="M80 56 C80 38, 130 38, 130 56 C130 76, 118 86, 105 86 C92 86, 80 76, 80 56 Z" fill="url(#gHeroSkin)" stroke="#7c2d12" stroke-width="1.3"/>
+            <path d="M87 56 L98 59 M123 56 L112 59" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="93" cy="62" r="2.8" fill="#ffffff"/><circle cx="93" cy="62" r="1.6" fill="#0284c7"/>
+            <circle cx="117" cy="62" r="2.8" fill="#ffffff"/><circle cx="117" cy="62" r="1.6" fill="#0284c7"/>
+            <path d="M94 72 Q105 68 116 72" stroke="#1c1917" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M76 50 L80 22 L94 28 L105 10 L116 28 L130 22 L134 50 Z" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="105,26 111,34 105,42 99,34" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2"/>
           </svg>
-        </div>
-        <div class="hero-speech">
-          <div class="hero-name">Arya Bima</div>
-          <div class="hero-quote" id="heroQuote">"Kumpulkan 4 Cakra untuk 15 Putaran Gratis!"</div>
         </div>
       </div>
     </div>
-    <div class="stats-row">
-      <div class="stat-box"><div class="stat-label">Poin Hiburan</div><div class="stat-val" id="pointsVal">10,000</div></div>
-      <div class="stat-box"><div class="stat-label">Energi Putar</div><div class="stat-val" id="costVal">100</div></div>
-      <div class="stat-box"><div class="stat-label">Skor Putaran</div><div class="stat-val highlight" id="roundWinVal">0</div></div>
+
+    <div class="bottom-hud">
+      <div class="hud-left-controls">
+        <button class="round-icon-btn" id="infoBtn" title="Panduan">i</button>
+        <button class="round-icon-btn" id="soundBtn" title="Suara">🔊</button>
+        <div class="credit-bet-stack">
+          <div class="cb-line">POIN <span id="pointsVal">10.000</span></div>
+          <div class="cb-line">ENERGI <span id="costVal">100</span></div>
+        </div>
+      </div>
+
+      <div class="hud-center-win">
+        <div class="win-big-text" id="mainBannerText">SIAP MEMUTAR ARTEFAK</div>
+        <div class="win-sub-text" id="subBannerText">4+ Scatter memicu 15 Putaran Gratis</div>
+      </div>
+
+      <div class="hud-right-spin">
+        <button class="circle-step-btn" id="decBtn">−</button>
+        <button class="main-spin-orb" id="spinBtn">
+          <span style="font-size:1.25rem; line-height:1;">↻</span>
+          <span id="spinBtnLabel">PUTAR</span>
+        </button>
+        <button class="circle-step-btn" id="incBtn">+</button>
+      </div>
     </div>
-    <div class="controls">
-      <button class="step-btn" id="decBtn">- Energi</button>
-      <button class="play-btn" id="spinBtn">MULAI PUTAR</button>
-      <button class="step-btn" id="incBtn">+ Energi</button>
-    </div>
-    <div class="footer-note">Game simulasi arcade orisinal murni untuk hiburan. Tanpa uang asli, deposit, atau penarikan.</div>
   </div>
+
   <div class="modal-backdrop" id="infoModal">
     <div class="modal-card">
       <h2>Panduan & Nilai Artefak (Min. 8 Kembar)</h2>
       <div class="pay-list" id="payList"></div>
-      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px; line-height:1.45;">
-        • <strong>Pusaka Cakra (Scatter):</strong> Munculkan 4 atau lebih simbol Scatter di mana saja untuk memicu <strong>15 Putaran Gratis</strong> (3+ Scatter saat bonus menambah +5 putaran).<br>
-        • <strong>Auto Gratis:</strong> Tekan tombol <strong>⚡ Auto Gratis</strong> saat babak bonus untuk menjalankan seluruh sisa Putaran Gratis secara otomatis.<br>
-        • <strong>Pengali Kumulatif Bonus:</strong> Setiap Mustika Petir yang ikut mencetak skor selama Putaran Gratis akan ditabung untuk menggandakan kemenangan berikutnya.
+      <p style="font-size:0.76rem; color:#cbd5e1; margin-bottom:12px; line-height:1.45;">
+        • <strong>Sistem Pay-Anywhere:</strong> Munculkan 8 atau lebih simbol kembar di posisi mana saja untuk mencetak poin dan memicu runtuhan beruntun.<br>
+        • <strong>Potret Kesatria (Scatter):</strong> Munculkan 4+ Scatter untuk memicu <strong>15 Putaran Gratis</strong> dengan pengali kumulatif.<br>
+        • <strong>Hiburan Murni:</strong> Tanpa uang asli, deposit, atau penarikan.
       </p>
-      <button class="close-modal" id="closeModalBtn">Mengerti & Lanjutkan</button>
+      <button class="close-modal" id="closeModalBtn">Tutup Panduan</button>
     </div>
   </div>
+
   <script>
-    // Pustaka Vektor SVG Realistis 3D & Kristal Berlapis
     const SVG_ART = {
-      mahkota: `<svg class="svg-sym" viewBox="0 0 64 64">
+      delima: `<svg class="svg-sym" viewBox="0 0 64 64">
         <defs>
-          <linearGradient id="goldCrown" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff8cc"/>
-            <stop offset="40%" stop-color="#f5b942"/>
-            <stop offset="80%" stop-color="#b8740e"/>
-            <stop offset="100%" stop-color="#693e00"/>
-          </linearGradient>
-          <radialGradient id="rubyGem" cx="35%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#ffccd5"/>
-            <stop offset="35%" stop-color="#e63946"/>
-            <stop offset="100%" stop-color="#590d22"/>
-          </radialGradient>
+          <linearGradient id="gFrame1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3b0"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+          <radialGradient id="gRuby" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffc2d1"/><stop offset="45%" stop-color="#e11d48"/><stop offset="100%" stop-color="#4c0519"/></radialGradient>
         </defs>
-        <ellipse cx="32" cy="55" rx="22" ry="4" fill="rgba(0,0,0,0.45)"/>
-        <path d="M12 46 L7 21 L22 31 L32 11 L42 31 L57 21 L52 46 Z" fill="url(#goldCrown)" stroke="#5c3700" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M15 44 L11 25 L22 33 L32 15 L42 33 L53 25 L49 44 Z" fill="none" stroke="#fff3b0" stroke-width="1" opacity="0.7"/>
-        <rect x="11" y="45" width="42" height="8" rx="3.5" fill="url(#goldCrown)" stroke="#5c3700" stroke-width="1.6"/>
-        <circle cx="32" cy="9" r="3.2" fill="#fff3b0" stroke="#7a4900" stroke-width="1"/>
-        <circle cx="7" cy="19" r="2.6" fill="#fff3b0" stroke="#7a4900" stroke-width="1"/>
-        <circle cx="57" cy="19" r="2.6" fill="#fff3b0" stroke="#7a4900" stroke-width="1"/>
-        <ellipse cx="32" cy="34" rx="5" ry="6" fill="url(#rubyGem)" stroke="#fff3b0" stroke-width="1"/>
-        <circle cx="30.5" cy="32" r="1.5" fill="#ffffff" opacity="0.9"/>
-        <circle cx="19" cy="49" r="2.5" fill="#2ec4b6" stroke="#fff3b0" stroke-width="0.8"/>
-        <circle cx="32" cy="49" r="2.8" fill="#e63946" stroke="#fff3b0" stroke-width="0.8"/>
-        <circle cx="45" cy="49" r="2.5" fill="#2ec4b6" stroke="#fff3b0" stroke-width="0.8"/>
+        <polygon points="20,6 44,6 58,20 58,44 44,58 20,58 6,44 6,20" fill="url(#gFrame1)" stroke="#451a03" stroke-width="2"/>
+        <circle cx="32" cy="6" r="2.5" fill="#fef08a"/><circle cx="32" cy="58" r="2.5" fill="#fef08a"/>
+        <circle cx="6" cy="32" r="2.5" fill="#fef08a"/><circle cx="58" cy="32" r="2.5" fill="#fef08a"/>
+        <polygon points="23,14 41,14 50,23 50,41 41,50 23,50 14,41 14,23" fill="url(#gRuby)" stroke="#fff1f2" stroke-width="1.2"/>
+        <polygon points="26,20 38,20 44,26 44,38 38,44 26,44 20,38 20,26" fill="none" stroke="#fda4af" stroke-width="1"/>
+        <polygon points="22,16 36,16 24,32 16,24" fill="#ffffff" opacity="0.45"/>
       </svg>`,
 
-      keris: `<svg class="svg-sym" viewBox="0 0 64 64">
+      singa: `<svg class="svg-sym" viewBox="0 0 64 64">
         <defs>
-          <linearGradient id="damascusBlade" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="35%" stop-color="#cbd5e1"/>
-            <stop offset="65%" stop-color="#64748b"/>
-            <stop offset="100%" stop-color="#1e293b"/>
-          </linearGradient>
-          <linearGradient id="goldHilt" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff3b0"/>
-            <stop offset="50%" stop-color="#d48c1c"/>
-            <stop offset="100%" stop-color="#6e4200"/>
-          </linearGradient>
+          <linearGradient id="gLion" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#713f12"/></linearGradient>
         </defs>
-        <path d="M51 9 C46 15, 51 21, 43 27 C35 33, 40 39, 31 45 L23 50 L19 46 L25 38 C31 30, 26 24, 34 18 C42 12, 41 9, 51 9 Z" fill="url(#damascusBlade)" stroke="#1e293b" stroke-width="1.6"/>
-        <path d="M47 12 C42 18, 45 22, 38 28 C31 34, 34 38, 26 44" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.85"/>
-        <path d="M14 40 L27 53 L23 56 L11 44 Z" fill="url(#goldHilt)" stroke="#4a2c00" stroke-width="1.3"/>
-        <path d="M12 49 C8 52, 7 56, 10 58 C13 60, 17 58, 19 54 Z" fill="url(#goldHilt)" stroke="#4a2c00" stroke-width="1.3"/>
-        <circle cx="18" cy="48" r="2" fill="#e63946" stroke="#fff3b0" stroke-width="0.7"/>
+        <rect x="10" y="48" width="44" height="8" rx="2" fill="url(#gLion)" stroke="#422006" stroke-width="1.6"/>
+        <path d="M18 48 L20 32 C16 28, 16 18, 24 14 C30 10, 38 14, 38 22 L44 34 L46 48 Z" fill="url(#gLion)" stroke="#422006" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="25" cy="21" r="7" fill="url(#gLion)" stroke="#422006" stroke-width="1.3"/>
+        <circle cx="23" cy="19" r="1.5" fill="#dc2626"/>
+        <path d="M20 26 C24 28, 28 28, 32 25" stroke="#fef08a" stroke-width="1.4" fill="none"/>
       </svg>`,
 
-      garuda: `<svg class="svg-sym" viewBox="0 0 64 64">
+      safir: `<svg class="svg-sym" viewBox="0 0 64 64">
         <defs>
-          <linearGradient id="wingGold" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fff3b0"/>
-            <stop offset="45%" stop-color="#f5b942"/>
-            <stop offset="100%" stop-color="#8c5308"/>
-          </linearGradient>
-          <radialGradient id="garudaCore" cx="35%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#ffccd5"/>
-            <stop offset="40%" stop-color="#d90429"/>
-            <stop offset="100%" stop-color="#590d22"/>
-          </radialGradient>
+          <linearGradient id="gSapphire" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bae6fd"/><stop offset="45%" stop-color="#2563eb"/><stop offset="100%" stop-color="#172554"/></linearGradient>
         </defs>
-        <path d="M32 10 L40 23 L58 17 L48 33 L55 47 L38 42 L32 55 L26 42 L9 47 L16 33 L6 17 L24 23 Z" fill="url(#wingGold)" stroke="#5c3700" stroke-width="1.7" stroke-linejoin="round"/>
-        <path d="M12 21 L24 26 M52 21 L40 26 M14 34 L23 35 M50 34 L41 35" stroke="#fff3b0" stroke-width="1.2" stroke-linecap="round"/>
-        <circle cx="32" cy="32" r="9.5" fill="url(#wingGold)" stroke="#5c3700" stroke-width="1.4"/>
-        <circle cx="32" cy="32" r="6.5" fill="url(#garudaCore)" stroke="#fff3b0" stroke-width="1.2"/>
-        <circle cx="29.8" cy="29.8" r="2" fill="#ffffff" opacity="0.85"/>
+        <polygon points="32,5 59,32 32,59 5,32" fill="url(#gFrame1)" stroke="#451a03" stroke-width="2"/>
+        <polygon points="32,13 51,32 32,51 13,32" fill="url(#gSapphire)" stroke="#e0f2fe" stroke-width="1.2"/>
+        <polygon points="32,20 44,32 32,44 20,32" fill="none" stroke="#93c5fd" stroke-width="1"/>
+        <polygon points="32,14 43,31 24,31" fill="#ffffff" opacity="0.45"/>
       </svg>`,
 
-      cincin: `<svg class="svg-sym" viewBox="0 0 64 64">
+      topaz: `<svg class="svg-sym" viewBox="0 0 64 64">
         <defs>
-          <linearGradient id="ringBand" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff3b0"/>
-            <stop offset="40%" stop-color="#f5b942"/>
-            <stop offset="75%" stop-color="#b8740e"/>
-            <stop offset="100%" stop-color="#5c3700"/>
-          </linearGradient>
-          <linearGradient id="diamondTop" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="45%" stop-color="#64dfdf"/>
-            <stop offset="100%" stop-color="#0077b6"/>
-          </linearGradient>
+          <radialGradient id="gTopaz" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#78350f"/></radialGradient>
         </defs>
-        <ellipse cx="32" cy="57" rx="16" ry="3.5" fill="rgba(0,0,0,0.45)"/>
-        <path d="M32 20 A18 18 0 1 0 32 56 A18 18 0 1 0 32 20 Z M32 26 A12 12 0 1 1 32 50 A12 12 0 1 1 32 26 Z" fill="url(#ringBand)" stroke="#5c3700" stroke-width="1.5"/>
-        <path d="M18 38 A14 14 0 0 1 46 38" fill="none" stroke="#fff3b0" stroke-width="1.1" opacity="0.75"/>
-        <polygon points="32,6 43,15 38,24 26,24 21,15" fill="url(#diamondTop)" stroke="#023e8a" stroke-width="1.4" stroke-linejoin="round"/>
-        <polygon points="32,6 37,15 32,23 27,15" fill="#ffffff" opacity="0.55"/>
-        <line x1="21" y1="15" x2="43" y2="15" stroke="#ffffff" stroke-width="1" opacity="0.8"/>
+        <circle cx="32" cy="32" r="25" fill="url(#gFrame1)" stroke="#451a03" stroke-width="2"/>
+        <polygon points="32,12 48,22 48,42 32,52 16,42 16,22" fill="url(#gTopaz)" stroke="#fef08a" stroke-width="1.3"/>
+        <polygon points="32,13 46,23 26,34 18,23" fill="#ffffff" opacity="0.45"/>
+      </svg>`,
+
+      lonceng: `<svg class="svg-sym" viewBox="0 0 64 64">
+        <defs>
+          <radialGradient id="gTurq" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#cffafe"/><stop offset="50%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#164e63"/></radialGradient>
+        </defs>
+        <path d="M36 12 L48 6 L54 12 L42 18 Z" fill="#dc2626" stroke="#450a0a" stroke-width="1.2"/>
+        <circle cx="30" cy="34" r="21" fill="url(#gFrame1)" stroke="#451a03" stroke-width="2"/>
+        <circle cx="30" cy="34" r="14" fill="url(#gTurq)" stroke="#ecfeff" stroke-width="1.3"/>
+        <circle cx="26" cy="29" r="3.5" fill="#ffffff" opacity="0.65"/>
       </svg>`,
 
       zamrud: `<svg class="svg-sym" viewBox="0 0 64 64">
         <defs>
-          <linearGradient id="emOuter" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#80ffdb"/>
-            <stop offset="50%" stop-color="#2ec4b6"/>
-            <stop offset="100%" stop-color="#064e3b"/>
-          </linearGradient>
-          <linearGradient id="emInner" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#d8f3dc"/>
-            <stop offset="45%" stop-color="#40916c"/>
-            <stop offset="100%" stop-color="#1b4332"/>
-          </linearGradient>
+          <linearGradient id="gEmerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="50%" stop-color="#10b981"/><stop offset="100%" stop-color="#064e3b"/></linearGradient>
         </defs>
-        <polygon points="21,8 43,8 55,21 55,43 43,56 21,56 9,43 9,21" fill="url(#emOuter)" stroke="#043927" stroke-width="1.8" stroke-linejoin="round"/>
-        <polygon points="24,15 40,15 48,24 48,40 40,49 24,49 16,40 16,24" fill="url(#emInner)" stroke="#b7e4c7" stroke-width="1"/>
-        <line x1="21" y1="8" x2="24" y2="15" stroke="#ffffff" stroke-width="1.2"/>
-        <line x1="43" y1="8" x2="40" y2="15" stroke="#a7f3d0" stroke-width="1.2"/>
-        <line x1="9" y1="21" x2="16" y2="24" stroke="#ffffff" stroke-width="1.2"/>
-        <line x1="55" y1="43" x2="48" y2="40" stroke="#043927" stroke-width="1.2"/>
-        <polygon points="24,16 38,16 26,32 18,24" fill="#ffffff" opacity="0.45"/>
-      </svg>`,
-
-      delima: `<svg class="svg-sym" viewBox="0 0 64 64">
-        <defs>
-          <linearGradient id="rubyBody" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ff8fa3"/>
-            <stop offset="45%" stop-color="#e63946"/>
-            <stop offset="100%" stop-color="#590d22"/>
-          </linearGradient>
-        </defs>
-        <polygon points="32,6 54,27 32,58 10,27" fill="url(#rubyBody)" stroke="#4a0718" stroke-width="1.8" stroke-linejoin="round"/>
-        <polygon points="32,14 45,27 32,48 19,27" fill="#c9184a" stroke="#ffb3c1" stroke-width="1"/>
-        <line x1="32" y1="6" x2="32" y2="14" stroke="#ffffff" stroke-width="1.3"/>
-        <line x1="10" y1="27" x2="19" y2="27" stroke="#ffffff" stroke-width="1.3"/>
-        <line x1="54" y1="27" x2="45" y2="27" stroke="#ff758f" stroke-width="1.2"/>
-        <polygon points="32,7 44,26 32,26 20,26" fill="#ffffff" opacity="0.38"/>
-        <circle cx="26" cy="21" r="2.2" fill="#ffffff" opacity="0.85"/>
+        <path d="M24 14 L40 14 L46 24 L46 48 C46 53, 18 53, 18 48 L18 24 Z" fill="url(#gEmerald)" stroke="#022c22" stroke-width="1.8"/>
+        <rect x="22" y="10" width="20" height="6" rx="2" fill="url(#gFrame1)" stroke="#451a03" stroke-width="1.4"/>
+        <rect x="18" y="44" width="28" height="6" rx="2" fill="url(#gFrame1)" stroke="#451a03" stroke-width="1.4"/>
+        <ellipse cx="26" cy="28" rx="4" ry="8" fill="#ffffff" opacity="0.42"/>
       </svg>`,
 
       kecubung: `<svg class="svg-sym" viewBox="0 0 64 64">
         <defs>
-          <linearGradient id="amethystBody" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f3d5ff"/>
-            <stop offset="45%" stop-color="#9d4edd"/>
-            <stop offset="100%" stop-color="#240046"/>
-          </linearGradient>
+          <linearGradient id="gAmethyst" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="50%" stop-color="#9333ea"/><stop offset="100%" stop-color="#3b0764"/></linearGradient>
         </defs>
-        <polygon points="32,7 53,23 45,54 19,54 11,23" fill="url(#amethystBody)" stroke="#240046" stroke-width="1.8" stroke-linejoin="round"/>
-        <polygon points="32,15 44,25 39,46 25,46 20,25" fill="#7b2cbf" stroke="#e0aaff" stroke-width="1"/>
-        <line x1="32" y1="7" x2="32" y2="15" stroke="#ffffff" stroke-width="1.3"/>
-        <line x1="11" y1="23" x2="20" y2="25" stroke="#ffffff" stroke-width="1.3"/>
-        <line x1="53" y1="23" x2="44" y2="25" stroke="#e0aaff" stroke-width="1.2"/>
-        <polygon points="32,8 43,24 25,34 21,24" fill="#ffffff" opacity="0.4"/>
+        <polygon points="32,6 56,26 46,56 18,56 8,26" fill="url(#gFrame1)" stroke="#451a03" stroke-width="2"/>
+        <polygon points="32,14 48,28 41,49 23,49 16,28" fill="url(#gAmethyst)" stroke="#f3e8ff" stroke-width="1.2"/>
+        <polygon points="32,15 44,28 24,35 18,28" fill="#ffffff" opacity="0.45"/>
       </svg>`,
 
       petir: `<svg class="svg-sym" viewBox="0 0 64 64">
         <defs>
-          <radialGradient id="boltOrb" cx="40%" cy="35%" r="60%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="35%" stop-color="#48cae4"/>
-            <stop offset="75%" stop-color="#023e8a"/>
-            <stop offset="100%" stop-color="#03045e"/>
-          </radialGradient>
-          <linearGradient id="boltCore" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="50%" stop-color="#ffe699"/>
-            <stop offset="100%" stop-color="#f59e0b"/>
-          </linearGradient>
+          <radialGradient id="gOrbBlue" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient>
         </defs>
-        <circle cx="32" cy="32" r="24" fill="url(#boltOrb)" stroke="#90e0ef" stroke-width="2"/>
-        <ellipse cx="25" cy="20" rx="9" ry="5" transform="rotate(-28 25 20)" fill="#ffffff" opacity="0.42"/>
-        <polygon points="37,9 18,34 31,34 26,55 46,28 33,28" fill="url(#boltCore)" stroke="#78350f" stroke-width="1.3" stroke-linejoin="round"/>
+        <circle cx="32" cy="30" r="23" fill="url(#gOrbBlue)" stroke="#bae6fd" stroke-width="2"/>
+        <polygon points="36,10 19,32 31,32 26,50 45,27 33,27" fill="#fef08a" stroke="#92400e" stroke-width="1.3"/>
       </svg>`,
 
       scatter: `<svg class="svg-sym" viewBox="0 0 64 64">
-        <defs>
-          <linearGradient id="cakraGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff8cc"/>
-            <stop offset="50%" stop-color="#f5b942"/>
-            <stop offset="100%" stop-color="#7c2d12"/>
-          </linearGradient>
-          <radialGradient id="cakraPink" cx="35%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#ffe5ec"/>
-            <stop offset="40%" stop-color="#ff4d8d"/>
-            <stop offset="100%" stop-color="#590d22"/>
-          </radialGradient>
-        </defs>
-        <circle cx="32" cy="32" r="23" fill="none" stroke="#ff75a0" stroke-width="2.5" opacity="0.85"/>
-        <polygon points="32,3 37,14 48,8 44,20 57,22 46,32 57,42 44,44 48,56 37,50 32,61 27,50 16,56 20,44 7,42 18,32 7,22 20,20 16,8 27,14" fill="url(#cakraGold)" stroke="#5c2b00" stroke-width="1.3" stroke-linejoin="round"/>
-        <circle cx="32" cy="32" r="12" fill="url(#cakraGold)" stroke="#5c2b00" stroke-width="1.2"/>
-        <circle cx="32" cy="32" r="8.5" fill="url(#cakraPink)" stroke="#fff3b0" stroke-width="1.4"/>
-        <circle cx="29.5" cy="29.5" r="2.5" fill="#ffffff" opacity="0.9"/>
+        <rect x="4" y="4" width="56" height="56" rx="8" fill="#7f1d1d" stroke="#fde047" stroke-width="2.5"/>
+        <circle cx="32" cy="34" r="15" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.2"/>
+        <path d="M16 26 L20 10 L28 16 L32 6 L36 16 L44 10 L48 26 Z" fill="#f59e0b" stroke="#451a03" stroke-width="1.4"/>
+        <path d="M23 32 L29 34 M41 32 L35 34" stroke="#1c1917" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="26" cy="36" r="1.8" fill="#0284c7"/><circle cx="38" cy="36" r="1.8" fill="#0284c7"/>
+        <path d="M26 42 Q32 39 38 42" stroke="#1c1917" stroke-width="2" fill="none"/>
       </svg>`
     };
 
     const SYMBOLS = [
-      { id: 'mahkota', name: 'Mahkota Surya', base: 5.0, weight: 8 },
-      { id: 'keris', name: 'Keris Pusaka', base: 3.0, weight: 11 },
-      { id: 'garuda', name: 'Azimat Sayap', base: 2.0, weight: 14 },
-      { id: 'cincin', name: 'Cincin Raja', base: 1.5, weight: 16 },
-      { id: 'zamrud', name: 'Batu Zamrud', base: 1.0, weight: 20 },
-      { id: 'delima', name: 'Batu Delima', base: 0.8, weight: 22 },
-      { id: 'kecubung', name: 'Batu Kecubung', base: 0.5, weight: 25 }
+      { id: 'delima', name: 'Delima Mahkota', base: 5.0, weight: 8 },
+      { id: 'singa', name: 'Singa Emas', base: 3.0, weight: 11 },
+      { id: 'safir', name: 'Safir Kerajaan', base: 2.0, weight: 14 },
+      { id: 'lonceng', name: 'Cakra Pirus', base: 1.5, weight: 16 },
+      { id: 'topaz', name: 'Surya Topaz', base: 1.0, weight: 20 },
+      { id: 'zamrud', name: 'Guci Zamrud', base: 0.8, weight: 22 },
+      { id: 'kecubung', name: 'Kecubung Agung', base: 0.5, weight: 25 }
     ];
     const MULTIPLIER_VALUES = [2, 3, 5, 8, 10, 15, 25, 50, 100];
     const ROWS = 5, COLS = 6, COST_STEPS = [50, 100, 200, 500, 1000];
     let costIndex = 1, points = Number(localStorage.getItem('gatra_points')) || 10000, isSpinning = false, soundEnabled = true, board = [];
     let freeSpinsLeft = 0, cumulativeMult = 0, autoFreeSpin = false;
 
-    const boardWrapperEl = document.getElementById('boardWrapper'), lightningOverlayEl = document.getElementById('lightningOverlay');
-    const heroCardEl = document.getElementById('heroCard'), heroQuoteEl = document.getElementById('heroQuote'), gridBoardEl = document.getElementById('gridBoard');
-    const pointsValEl = document.getElementById('pointsVal'), costValEl = document.getElementById('costVal'), roundWinValEl = document.getElementById('roundWinVal');
-    const bannerMainEl = document.getElementById('bannerMain'), bannerSubEl = document.getElementById('bannerSub');
-    const bonusBarEl = document.getElementById('bonusBar'), freeSpinsLeftValEl = document.getElementById('freeSpinsLeftVal'), cumMultValEl = document.getElementById('cumMultVal');
-    const autoBonusBtn = document.getElementById('autoBonusBtn');
-    const spinBtn = document.getElementById('spinBtn'), decBtn = document.getElementById('decBtn'), incBtn = document.getElementById('incBtn');
-    const soundBtn = document.getElementById('soundBtn'), infoBtn = document.getElementById('infoBtn'), infoModal = document.getElementById('infoModal');
-    const closeModalBtn = document.getElementById('closeModalBtn'), payListEl = document.getElementById('payList');
+    const boardFrameEl = document.getElementById('boardFrame'), lightningOverlayEl = document.getElementById('lightningOverlay');
+    const heroColEl = document.getElementById('heroCol'), gridBoardEl = document.getElementById('gridBoard');
+    const pointsValEl = document.getElementById('pointsVal'), costValEl = document.getElementById('costVal');
+    const tumbleTitleEl = document.getElementById('tumbleTitle'), tumbleAmountEl = document.getElementById('tumbleAmount');
+    const totalMultValEl = document.getElementById('totalMultVal'), freeSpinsValEl = document.getElementById('freeSpinsVal');
+    const autoBonusBtn = document.getElementById('autoBonusBtn'), historyListEl = document.getElementById('historyList');
+    const floatingWinPopEl = document.getElementById('floatingWinPop'), floatingWinTextEl = document.getElementById('floatingWinText');
+    const mainBannerTextEl = document.getElementById('mainBannerText'), subBannerTextEl = document.getElementById('subBannerText');
+    const spinBtn = document.getElementById('spinBtn'), spinBtnLabelEl = document.getElementById('spinBtnLabel');
+    const decBtn = document.getElementById('decBtn'), incBtn = document.getElementById('incBtn');
+    const soundBtn = document.getElementById('soundBtn'), infoBtn = document.getElementById('infoBtn');
+    const infoModal = document.getElementById('infoModal'), closeModalBtn = document.getElementById('closeModalBtn'), payListEl = document.getElementById('payList');
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
     function playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.08) {
@@ -616,24 +666,32 @@
       osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + duration);
     }
 
-    function playScatterFanfare() {
-      if (!soundEnabled) return;
-      [523, 659, 784, 1046].forEach((f, idx) => setTimeout(() => playTone(f, 'triangle', 0.24, 0.11), idx * 95));
+    function showFloatingScore(amount) {
+      floatingWinTextEl.textContent = `+${amount.toLocaleString('id-ID')}`;
+      floatingWinPopEl.classList.remove('show');
+      void floatingWinPopEl.offsetWidth;
+      floatingWinPopEl.classList.add('show');
+    }
+
+    function addHistoryEntry(symId, qty, score) {
+      const row = document.createElement('div');
+      row.className = 'history-row';
+      row.innerHTML = `<span class="history-qty">${qty}x</span>${SVG_ART[symId]}<span class="history-pts">+${score.toLocaleString('id-ID')}</span>`;
+      historyListEl.prepend(row);
+      while (historyListEl.children.length > 4) historyListEl.removeChild(historyListEl.lastChild);
     }
 
     function triggerLightningEffect() {
-      lightningOverlayEl.classList.remove('flash'); boardWrapperEl.classList.remove('shake-board'); heroCardEl.classList.remove('power-up');
+      lightningOverlayEl.classList.remove('flash'); boardFrameEl.classList.remove('shake-board'); heroColEl.classList.remove('power-up');
       void lightningOverlayEl.offsetWidth;
-      lightningOverlayEl.classList.add('flash'); boardWrapperEl.classList.add('shake-board'); heroCardEl.classList.add('power-up');
+      lightningOverlayEl.classList.add('flash'); boardFrameEl.classList.add('shake-board'); heroColEl.classList.add('power-up');
       if (soundEnabled) { playTone(140, 'sawtooth', 0.45, 0.14); setTimeout(() => playTone(680, 'triangle', 0.28, 0.1), 60); }
     }
 
     function getRandomCell(allowScatter = true) {
       const roll = Math.random();
-      if (allowScatter && roll < 0.038) {
-        return { isScatter: true, id: 'scatter' };
-      }
-      if (roll < (freeSpinsLeft > 0 ? 0.105 : 0.088)) {
+      if (allowScatter && roll < 0.038) return { isScatter: true, id: 'scatter' };
+      if (roll < (freeSpinsLeft > 0 ? 0.11 : 0.09)) {
         const mult = MULTIPLIER_VALUES[Math.floor(Math.random() * MULTIPLIER_VALUES.length)];
         return { isMultiplier: true, mult, id: 'mult_' + mult };
       }
@@ -666,7 +724,7 @@
           if (item && item.isScatter) {
             cell.classList.add('scatter-cell');
             if (highlightScatter) cell.classList.add('scatter-trigger');
-            cell.innerHTML = `${SVG_ART.scatter}<div class="sym-tag scatter-tag">CAKRA</div>`;
+            cell.innerHTML = `${SVG_ART.scatter}<div class="sym-tag scatter-tag">SCATTER</div>`;
           } else if (item && item.isMultiplier) {
             cell.classList.add('multiplier-cell');
             if (highlightMult) cell.classList.add('multiplier-active');
@@ -685,27 +743,23 @@
       if (!inFreeMode) autoFreeSpin = false;
 
       document.body.classList.toggle('free-mode', inFreeMode);
-      bonusBarEl.classList.toggle('active', inFreeMode);
-      freeSpinsLeftValEl.textContent = freeSpinsLeft;
-      cumMultValEl.textContent = `${cumulativeMult}x`;
+      freeSpinsValEl.textContent = freeSpinsLeft;
+      totalMultValEl.textContent = `${cumulativeMult}x`;
 
-      autoBonusBtn.classList.toggle('running', autoFreeSpin);
-      autoBonusBtn.textContent = autoFreeSpin ? '⏸ Auto Gratis: ON' : '⚡ Auto Gratis: OFF';
+      autoBonusBtn.style.display = inFreeMode ? 'block' : 'none';
+      autoBonusBtn.classList.toggle('active', autoFreeSpin);
+      autoBonusBtn.textContent = autoFreeSpin ? '⏸ AUTO: ON' : '⚡ AUTO: OFF';
 
       pointsValEl.textContent = points.toLocaleString('id-ID');
       costValEl.textContent = currentCost.toLocaleString('id-ID');
       localStorage.setItem('gatra_points', points);
 
       if (inFreeMode) {
-        if (autoFreeSpin) {
-          spinBtn.textContent = `AUTO GRATIS BERJALAN (${freeSpinsLeft})`;
-        } else {
-          spinBtn.textContent = isSpinning ? 'PUTARAN GRATIS...' : `PUTAR GRATIS (${freeSpinsLeft})`;
-        }
+        spinBtnLabelEl.textContent = autoFreeSpin ? 'AUTO' : 'GRATIS';
       } else if (points < COST_STEPS[0] && !isSpinning) {
-        spinBtn.textContent = 'RESET POIN (10.000)';
+        spinBtnLabelEl.textContent = 'RESET';
       } else {
-        spinBtn.textContent = isSpinning ? 'MEMPROSES...' : 'MULAI PUTAR';
+        spinBtnLabelEl.textContent = 'PUTAR';
       }
 
       spinBtn.disabled = isSpinning;
@@ -721,32 +775,24 @@
 
       if (!inFreeMode && points < COST_STEPS[0]) {
         points = 10000;
-        bannerMainEl.textContent = 'Poin Hiburan Diisi Ulang!';
-        bannerSubEl.textContent = 'Arya Bima siap bertarung kembali';
-        heroQuoteEl.textContent = '"Energi telah pulih sepenuhnya!"';
+        mainBannerTextEl.textContent = 'POIN HIBURAN DIISI ULANG +10.000';
+        subBannerTextEl.textContent = 'Siap melanjutkan petualangan';
         playTone(520, 'triangle', 0.25);
         updateUI();
         return;
       }
 
       const cost = COST_STEPS[costIndex];
-      if (!inFreeMode && points < cost) {
-        costIndex = 0;
-        updateUI();
-        return;
-      }
+      if (!inFreeMode && points < cost) { costIndex = 0; updateUI(); return; }
 
       isSpinning = true;
-      if (inFreeMode) {
-        freeSpinsLeft--;
-      } else {
-        points -= cost;
-      }
+      historyListEl.innerHTML = '';
+      tumbleAmountEl.textContent = '0';
+      if (inFreeMode) freeSpinsLeft--;
+      else points -= cost;
 
-      roundWinValEl.textContent = '0';
-      bannerMainEl.textContent = inFreeMode ? `Putaran Gratis Berjalan (Sisa ${freeSpinsLeft})...` : 'Memutar Artefak Nusantara...';
-      bannerSubEl.textContent = 'Mencari minimal 8 artefak kembar atau 4 Cakra';
-      heroQuoteEl.textContent = inFreeMode ? '"Kekuatan Cakra menyertai setiap putaran!"' : '"Ayo kumpulkan artefak pusaka!"';
+      mainBannerTextEl.textContent = inFreeMode ? `PUTARAN GRATIS (SISA ${freeSpinsLeft})` : 'MEMUTAR ARTEFAK...';
+      subBannerTextEl.textContent = 'Kumpulkan 8+ artefak kembar atau 4+ Scatter';
       updateUI();
 
       playTone(260, 'sine', 0.1);
@@ -774,18 +820,19 @@
         for (const id of matchedIds) {
           const symObj = SYMBOLS.find((s) => s.id === id), qty = counts[id];
           const qtyFactor = qty >= 12 ? 2.5 : qty >= 10 ? 1.5 : 1.0;
-          stepScore += Math.round(cost * symObj.base * qtyFactor);
+          const itemWin = Math.round(cost * symObj.base * qtyFactor);
+          stepScore += itemWin;
+          addHistoryEntry(id, qty, itemWin);
+          subBannerTextEl.textContent = `${qty}X ${symObj.name.toUpperCase()} • MEMBAYAR ${itemWin.toLocaleString('id-ID')}`;
           coordsMap[id].forEach((coord) => matchedSet.add(coord));
         }
 
         baseRoundScore += stepScore;
-        roundWinValEl.textContent = baseRoundScore.toLocaleString('id-ID');
-        bannerMainEl.textContent = `Kombo Runtuhan #${cascadeCount}! (+${stepScore.toLocaleString('id-ID')})`;
-        bannerSubEl.textContent = 'Artefak baru jatuh dari langit...';
-        heroQuoteEl.textContent = `"Luar biasa! Kombo ke-${cascadeCount}!"`;
+        tumbleAmountEl.textContent = baseRoundScore.toLocaleString('id-ID');
+        showFloatingScore(stepScore);
         playTone(420 + cascadeCount * 90, 'triangle', 0.18, 0.1);
         renderBoard(false, matchedSet);
-        await sleep(460);
+        await sleep(520);
 
         for (let c = 0; c < COLS; c++) {
           const remaining = [];
@@ -806,41 +853,30 @@
             if (board[c][r]?.isMultiplier) boardMult += board[c][r].mult;
           }
         }
-
-        if (inFreeMode && boardMult > 0) {
-          cumulativeMult += boardMult;
-          cumMultValEl.textContent = `${cumulativeMult}x`;
-        }
-
+        if (inFreeMode && boardMult > 0) cumulativeMult += boardMult;
         const activeMult = inFreeMode ? (boardMult > 0 ? cumulativeMult : 0) : boardMult;
 
         if (activeMult > 0) {
+          if (!inFreeMode) totalMultValEl.textContent = `${activeMult}x`;
           triggerLightningEffect();
           renderBoard(false, new Set(), true);
-          bannerMainEl.textContent = inFreeMode
-            ? `⚡ PENGALI KUMULATIF ${activeMult}x AKTIF!`
-            : `⚡ SAMBARAN PETIR ${activeMult}x AKTIF!`;
-          bannerSubEl.textContent = `${baseRoundScore.toLocaleString('id-ID')} × ${activeMult}x`;
-          heroQuoteEl.textContent = `"Rasakan kekuatan petir ${activeMult}x!"`;
+          mainBannerTextEl.textContent = `⚡ SAMBARAN PETIR ${activeMult}x!`;
+          subBannerTextEl.textContent = `${baseRoundScore.toLocaleString('id-ID')} × ${activeMult}x`;
           await sleep(880);
           finalRoundScore = baseRoundScore * activeMult;
         }
 
         points += finalRoundScore;
-        roundWinValEl.textContent = finalRoundScore.toLocaleString('id-ID');
-        bannerMainEl.textContent = `Total Skor Putaran: +${finalRoundScore.toLocaleString('id-ID')} Poin!`;
-        bannerSubEl.textContent = cascadeCount > 1 ? `Berhasil memicu ${cascadeCount}x runtuhan beruntun` : 'Putaran selesai';
+        tumbleAmountEl.textContent = finalRoundScore.toLocaleString('id-ID');
+        mainBannerTextEl.textContent = `MENANG +${finalRoundScore.toLocaleString('id-ID')}`;
       } else {
-        bannerMainEl.textContent = 'Belum Ada 8 Artefak Kembar';
-        bannerSubEl.textContent = inFreeMode ? `Sisa ${freeSpinsLeft} Putaran Gratis` : 'Tekan Mulai Putar untuk mencoba lagi';
-        heroQuoteEl.textContent = '"Tetap semangat, coba putar sekali lagi!"';
+        if (!inFreeMode) totalMultValEl.textContent = '0x';
+        mainBannerTextEl.textContent = 'TEKAN TOMBOL PUTAR';
       }
 
       let scatterCount = 0;
       for (let c = 0; c < COLS; c++) {
-        for (let r = 0; r < ROWS; r++) {
-          if (board[c][r]?.isScatter) scatterCount++;
-        }
+        for (let r = 0; r < ROWS; r++) if (board[c][r]?.isScatter) scatterCount++;
       }
 
       if (!inFreeMode && scatterCount >= 4) {
@@ -849,24 +885,20 @@
         const scatterBonus = cost * (scatterCount === 4 ? 3 : scatterCount === 5 ? 5 : 10);
         points += scatterBonus;
         renderBoard(false, new Set(), false, true);
-        playScatterFanfare();
-        bannerMainEl.textContent = `🌸 ${scatterCount} PUSAKA CAKRA! +15 PUTARAN GRATIS!`;
-        bannerSubEl.textContent = `Bonus Scatter +${scatterBonus.toLocaleString('id-ID')} & tombol Auto Gratis siap!`;
-        heroQuoteEl.textContent = '"15 Putaran Gratis terbuka! Aktifkan Auto Gratis atau putar manual!"';
+        [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.24, 0.11), i * 95));
+        mainBannerTextEl.textContent = `🌸 ${scatterCount} SCATTER! +15 PUTARAN GRATIS`;
+        subBannerTextEl.textContent = `Bonus +${scatterBonus.toLocaleString('id-ID')} & Pengali Kumulatif aktif`;
         await sleep(1100);
       } else if (inFreeMode && scatterCount >= 3) {
         freeSpinsLeft += 5;
         renderBoard(false, new Set(), false, true);
-        playScatterFanfare();
-        bannerMainEl.textContent = `🌸 ${scatterCount} CAKRA TAMBAHAN! +5 PUTARAN GRATIS!`;
-        bannerSubEl.textContent = `Total sisa Putaran Gratis menjadi ${freeSpinsLeft}`;
-        heroQuoteEl.textContent = '"Tambahan 5 Putaran Gratis didapat!"';
-        await sleep(950);
+        mainBannerTextEl.textContent = `🌸 +5 PUTARAN GRATIS TAMBAHAN`;
+        await sleep(900);
       }
 
       if (inFreeMode && freeSpinsLeft === 0) {
         autoFreeSpin = false;
-        bannerSubEl.textContent = `Babak Putaran Gratis selesai (Pengali akhir ${cumulativeMult}x)`;
+        subBannerTextEl.textContent = `Putaran Gratis selesai • Pengali akhir ${cumulativeMult}x`;
         cumulativeMult = 0;
       }
 
@@ -875,32 +907,27 @@
 
       if (autoFreeSpin && freeSpinsLeft > 0) {
         await sleep(650);
-        if (autoFreeSpin && freeSpinsLeft > 0 && !isSpinning) {
-          handleSpin();
-        }
+        if (autoFreeSpin && freeSpinsLeft > 0 && !isSpinning) handleSpin();
       }
     }
 
     autoBonusBtn.addEventListener('click', () => {
       if (freeSpinsLeft <= 0) return;
       autoFreeSpin = !autoFreeSpin;
-      playTone(autoFreeSpin ? 580 : 340, 'triangle', 0.1);
       updateUI();
-      if (autoFreeSpin && !isSpinning) {
-        handleSpin();
-      }
+      if (autoFreeSpin && !isSpinning) handleSpin();
     });
 
     spinBtn.addEventListener('click', handleSpin);
     decBtn.addEventListener('click', () => { if (costIndex > 0) { costIndex--; playTone(300, 'sine', 0.06); updateUI(); } });
     incBtn.addEventListener('click', () => { if (costIndex < COST_STEPS.length - 1) { costIndex++; playTone(380, 'sine', 0.06); updateUI(); } });
-    soundBtn.addEventListener('click', () => { soundEnabled = !soundEnabled; soundBtn.textContent = soundEnabled ? '🔊 Suara' : '🔇 Bisu'; });
+    soundBtn.addEventListener('click', () => { soundEnabled = !soundEnabled; soundBtn.textContent = soundEnabled ? '🔊' : '🔇'; });
     infoBtn.addEventListener('click', () => infoModal.classList.add('open'));
     closeModalBtn.addEventListener('click', () => infoModal.classList.remove('open'));
     infoModal.addEventListener('click', (e) => { if (e.target === infoModal) infoModal.classList.remove('open'); });
     payListEl.innerHTML = [
-      ...SYMBOLS.map((s) => `<div class="pay-item">${SVG_ART[s.id]}<div><strong>${s.name}</strong><br><span style="color:var(--gold)">Dasar ${s.base}x</span></div></div>`),
-      `<div class="pay-item">${SVG_ART.scatter}<div><strong>Pusaka Cakra</strong><br><span style="color:var(--scatter-pink)">4+ = 15 Gratis</span></div></div>`
+      ...SYMBOLS.map((s) => `<div class="pay-item">${SVG_ART[s.id]}<div><strong>${s.name}</strong><br><span style="color:#fde047">Dasar ${s.base}x</span></div></div>`),
+      `<div class="pay-item">${SVG_ART.scatter}<div><strong>Potret Kesatria</strong><br><span style="color:#f472b6">4+ = 15 Gratis</span></div></div>`
     ].join('');
     initBoard();
     updateUI();
