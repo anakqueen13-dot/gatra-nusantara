@@ -8,11 +8,8 @@
     :root {
       --gold-light: #fff3b0;
       --gold-main: #f5b942;
-      --gold-dark: #8c5308;
-      --royal-purple: #261142;
-      --royal-dark: #130724;
+      --gold-dark: #78350f;
       --cyan-bolt: #64dfdf;
-      --scatter-pink: #ff4d8d;
       --text-main: #ffffff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -20,189 +17,108 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text-main);
       min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       overflow-x: hidden;
-      background:
-        radial-gradient(circle at 50% 10%, rgba(125, 211, 252, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.25) 0%, transparent 40%),
-        linear-gradient(180deg, #1d4ed8 0%, #312e81 38%, #1e1b4b 72%, #0f071c 100%);
-      transition: filter 0.5s ease;
+      background-color: #140926;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.28) 0%, transparent 52%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(19, 7, 36, 0.88) 100%),
+        url('assets/bg-temple.webp');
+      background-size: cover;
+      background-position: center;
+      transition: filter 0.4s ease;
     }
     body.free-mode {
-      background:
-        radial-gradient(circle at 50% 15%, rgba(251, 113, 133, 0.42) 0%, transparent 50%),
-        linear-gradient(180deg, #701a75 0%, #4c0519 48%, #14041c 100%);
-    }
-
-    .sky-bg-decor {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.45;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(244, 63, 94, 0.4) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(76, 5, 25, 0.65) 0%, rgba(20, 4, 28, 0.92) 100%),
+        url('assets/bg-temple.webp');
     }
 
     .game-shell {
-      position: relative; z-index: 2;
-      width: 100%; max-width: 1120px;
-      padding: 8px 12px;
+      width: 100%; max-width: 1120px; padding: 8px 12px;
       display: flex; flex-direction: column; gap: 6px;
     }
 
-    .top-bar {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 8px;
-    }
-    .top-badge-left {
-      font-size: 0.72rem; font-weight: 800; color: var(--gold-light);
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-      letter-spacing: 0.5px;
-    }
+    /* Bilah Atas */
+    .top-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+    .top-badge-left { font-size: 0.72rem; font-weight: 800; color: var(--gold-light); text-shadow: 0 2px 4px #000; }
     .tumble-banner {
-      background: linear-gradient(180deg, #4c1d95 0%, #2e1065 100%);
-      border: 2px solid var(--gold-main);
-      border-radius: 10px;
-      padding: 4px 26px;
-      text-align: center;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.7), inset 0 1px 2px rgba(255,255,255,0.3);
-      min-width: 230px;
+      background: linear-gradient(180deg, #4c1d95 0%, #240b4c 100%);
+      border: 2.5px solid var(--gold-main); border-radius: 12px;
+      padding: 4px 28px; text-align: center; min-width: 240px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.8), inset 0 1px 2px rgba(255,255,255,0.35);
     }
-    .tumble-title {
-      font-size: 0.66rem; font-weight: 900; color: var(--gold-light);
-      letter-spacing: 1.2px; text-transform: uppercase;
-    }
-    .tumble-amount {
-      font-size: 1.15rem; font-weight: 900; color: #ffffff;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
-    }
-    .top-badge-right {
-      text-align: right; font-size: 0.7rem; font-weight: 800; color: #e2e8f0;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-    }
+    .tumble-title { font-size: 0.66rem; font-weight: 900; color: var(--gold-light); letter-spacing: 1.2px; }
+    .tumble-amount { font-size: 1.22rem; font-weight: 900; color: #fff; text-shadow: 0 2px 6px #000; }
+    .top-badge-right { text-align: right; font-size: 0.72rem; font-weight: 800; color: #e2e8f0; text-shadow: 0 2px 4px #000; }
 
-    .main-arena {
-      display: grid;
-      grid-template-columns: 175px 1fr 225px;
-      gap: 10px;
-      align-items: center;
-    }
+    /* Arena 3 Kolom */
+    .main-arena { display: grid; grid-template-columns: 175px 1fr 230px; gap: 10px; align-items: center; }
 
-    .left-hud {
-      display: flex; flex-direction: column; gap: 8px;
-    }
+    .left-hud { display: flex; flex-direction: column; gap: 8px; }
     .shield-box {
-      background: radial-gradient(circle at 50% 30%, #3b1d6e 0%, #180933 100%);
-      border: 2.5px solid var(--gold-main);
-      border-radius: 18px;
-      padding: 8px 6px;
-      text-align: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.65), inset 0 0 14px rgba(245,185,66,0.28);
-      position: relative;
+      background: radial-gradient(circle at 50% 25%, #3b1d6e 0%, #15072b 100%);
+      border: 2.5px solid var(--gold-main); border-radius: 18px; padding: 8px 6px; text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.75), inset 0 0 14px rgba(245,185,66,0.3);
     }
-    .shield-label {
-      font-size: 0.68rem; font-weight: 900; color: #5eead4;
-      text-transform: uppercase; line-height: 1.15;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
-    }
-    .shield-val {
-      font-size: 1.65rem; font-weight: 900; color: var(--gold-light);
-      text-shadow: 0 3px 6px rgba(0,0,0,0.9);
-      margin-top: 2px;
-    }
+    .shield-label { font-size: 0.68rem; font-weight: 900; color: #5eead4; line-height: 1.15; text-shadow: 0 1px 3px #000; }
+    .shield-val { font-size: 1.7rem; font-weight: 900; color: var(--gold-light); text-shadow: 0 3px 6px #000; margin-top: 2px; }
     .auto-toggle-mini {
-      margin-top: 5px;
-      background: linear-gradient(180deg, #ff75a0 0%, #be185d 100%);
-      border: 1px solid #fff3b0;
-      color: #ffffff;
-      font-size: 0.66rem; font-weight: 800;
+      margin-top: 5px; background: linear-gradient(180deg, #ff75a0 0%, #be185d 100%);
+      border: 1px solid #fff3b0; color: #fff; font-size: 0.66rem; font-weight: 800;
       padding: 4px 8px; border-radius: 8px; cursor: pointer; width: 100%;
     }
-    .auto-toggle-mini.active {
-      background: linear-gradient(180deg, #2ec4b6 0%, #0f766e 100%);
-    }
+    .auto-toggle-mini.active { background: linear-gradient(180deg, #2ec4b6 0%, #0f766e 100%); }
 
     .history-panel {
-      background: linear-gradient(180deg, rgba(28, 12, 52, 0.92) 0%, rgba(14, 5, 28, 0.95) 100%);
-      border: 2px solid var(--gold-main);
-      border-radius: 12px;
-      padding: 6px;
-      min-height: 125px;
-      display: flex; flex-direction: column; gap: 4px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.65);
+      background: linear-gradient(180deg, rgba(24, 10, 46, 0.92) 0%, rgba(12, 4, 24, 0.96) 100%);
+      border: 2px solid var(--gold-main); border-radius: 12px; padding: 6px; min-height: 130px;
+      display: flex; flex-direction: column; gap: 4px; box-shadow: 0 6px 16px rgba(0,0,0,0.75);
     }
-    .history-header {
-      font-size: 0.62rem; font-weight: 800; color: var(--gold-light);
-      text-align: center; border-bottom: 1px solid rgba(245,185,66,0.3); padding-bottom: 3px;
-    }
-    .history-list {
-      display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem;
-    }
+    .history-header { font-size: 0.62rem; font-weight: 800; color: var(--gold-light); text-align: center; border-bottom: 1px solid rgba(245,185,66,0.35); padding-bottom: 3px; }
+    .history-list { display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; }
     .history-row {
       display: flex; align-items: center; justify-content: space-between;
-      background: rgba(255,255,255,0.06); border-radius: 6px; padding: 3px 6px;
-      animation: fadeInRow 0.25s ease;
+      background: rgba(255,255,255,0.07); border-radius: 6px; padding: 3px 6px;
     }
-    @keyframes fadeInRow { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
-    .history-row svg { width: 18px; height: 18px; }
+    .history-row img { width: 20px; height: 20px; object-fit: contain; }
     .history-qty { color: #cbd5e1; font-weight: 800; }
     .history-pts { color: var(--gold-light); font-weight: 900; }
 
+    /* Papan 6x5 Bingkai Emas */
     .board-frame {
       position: relative;
-      background: linear-gradient(180deg, #321659 0%, #1c0a36 100%);
-      border: 4px solid var(--gold-main);
-      border-radius: 16px;
-      padding: 8px;
-      box-shadow:
-        0 0 0 2px #5c3700,
-        0 14px 35px rgba(0,0,0,0.85),
-        inset 0 0 30px rgba(0,0,0,0.75);
+      background: linear-gradient(180deg, rgba(46, 18, 84, 0.94) 0%, rgba(22, 8, 44, 0.96) 100%);
+      border: 4px solid var(--gold-main); border-radius: 16px; padding: 8px;
+      box-shadow: 0 0 0 2px #451a03, 0 16px 38px rgba(0,0,0,0.9), inset 0 0 28px rgba(0,0,0,0.8);
     }
-    .board-frame::before, .board-frame::after {
-      content: "❖";
-      position: absolute; top: -13px;
-      color: var(--gold-light); font-size: 1.1rem;
-      text-shadow: 0 2px 4px #000;
-    }
-    .board-frame::before { left: 12px; }
-    .board-frame::after { right: 12px; }
-
     .board-frame.shake-board { animation: boardShake 0.42s ease-in-out; }
     @keyframes boardShake {
       0%, 100% { transform: translate(0, 0); }
-      20% { transform: translate(-4px, 3px); }
-      40% { transform: translate(4px, -3px); }
-      60% { transform: translate(-3px, -2px); }
-      80% { transform: translate(3px, 2px); }
+      25% { transform: translate(-4px, 3px); }
+      50% { transform: translate(4px, -3px); }
+      75% { transform: translate(-3px, 2px); }
     }
 
     .grid-board {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      grid-template-rows: repeat(5, 1fr);
-      gap: 5px;
-      aspect-ratio: 6 / 5;
-      position: relative;
-      z-index: 4;
+      display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1fr);
+      gap: 5px; aspect-ratio: 6 / 5; position: relative; z-index: 4;
     }
     .cell {
-      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.28) 100%);
-      border: 1px solid rgba(245, 185, 66, 0.14);
-      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.25) 100%);
+      border: 1px solid rgba(245, 185, 66, 0.12); border-radius: 10px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       position: relative; padding: 2px;
-      transition: transform 0.22s ease;
     }
     .cell.drop-in { animation: dropAnim 0.3s cubic-bezier(0.22,1,0.36,1); }
     @keyframes dropAnim { 0% { transform: translateY(-35px) scale(0.86); opacity: 0.2; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
 
     .cell.matched {
       border: 2.5px solid #fff3b0;
-      background: radial-gradient(circle, rgba(255, 230, 128, 0.42) 0%, rgba(245, 158, 11, 0.2) 100%);
-      box-shadow: 0 0 18px #fbbf24, inset 0 0 12px #fef08a;
-      animation: glowWinCell 0.55s ease forwards;
-      z-index: 6;
+      background: radial-gradient(circle, rgba(255, 230, 128, 0.48) 0%, rgba(245, 158, 11, 0.22) 100%);
+      box-shadow: 0 0 20px #fbbf24, inset 0 0 14px #fef08a;
+      animation: glowWinCell 0.55s ease forwards; z-index: 6;
     }
     @keyframes glowWinCell {
       0% { transform: scale(1); }
@@ -216,9 +132,8 @@
     }
     .floating-win-pop.show { animation: popScoreFloat 0.75s ease-out forwards; }
     .floating-win-pop span {
-      font-size: 2.3rem; font-weight: 900; color: #ffffff;
-      text-shadow: 0 3px 0 #78350f, 0 0 18px #fbbf24, 0 6px 14px rgba(0,0,0,0.95);
-      letter-spacing: 0.5px;
+      font-size: 2.4rem; font-weight: 900; color: #fff;
+      text-shadow: 0 3px 0 #78350f, 0 0 20px #fbbf24, 0 6px 16px #000;
     }
     @keyframes popScoreFloat {
       0% { opacity: 0; transform: scale(0.6) translateY(10px); }
@@ -227,160 +142,103 @@
       100% { opacity: 0; transform: scale(0.95) translateY(-16px); }
     }
 
-    .cell.multiplier-cell {
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), rgba(15, 23, 42, 0.85));
-      border: 1.5px solid var(--cyan-bolt);
-      box-shadow: 0 0 14px rgba(100,223,223,0.55);
-    }
-    .cell.multiplier-active { animation: pulseMult 0.5s ease-in-out 2; }
-    @keyframes pulseMult { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); box-shadow: 0 0 26px var(--cyan-bolt); } }
-
-    .cell.scatter-cell {
-      background: linear-gradient(180deg, #991b1b 0%, #450a0a 100%);
-      border: 2px solid var(--gold-light);
-      box-shadow: 0 0 16px rgba(245, 185, 66, 0.7);
-    }
-    .cell.scatter-trigger { animation: pulseScatter 0.5s ease-in-out 3; }
-    @keyframes pulseScatter { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); box-shadow: 0 0 26px #fde047; } }
-
-    .svg-sym {
-      width: 86%; height: 86%; max-width: 64px; max-height: 64px;
-      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.78));
+    .sym-img {
+      width: 90%; height: 90%; max-width: 74px; max-height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.85));
     }
     .sym-tag {
-      position: absolute; bottom: 3px;
-      font-size: 0.62rem; font-weight: 900; color: #09131d;
+      position: absolute; bottom: 3px; font-size: 0.64rem; font-weight: 900; color: #09131d;
       background: linear-gradient(180deg, #ffffff 0%, var(--cyan-bolt) 100%);
-      padding: 1px 6px; border-radius: 6px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      padding: 1px 6px; border-radius: 6px; box-shadow: 0 2px 4px #000;
     }
     .sym-tag.scatter-tag {
       background: linear-gradient(180deg, #fef08a 0%, #d97706 100%);
-      color: #270903; border: 1px solid #fffbeb;
-      font-size: 0.58rem; letter-spacing: 0.5px;
+      color: #270903; border: 1px solid #fffbeb; font-size: 0.58rem;
     }
 
     .lightning-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; opacity: 0; }
     .lightning-overlay.flash { animation: boltFlash 0.65s ease-out forwards; }
     @keyframes boltFlash {
-      0% { opacity: 1; background: rgba(100,223,223,0.28); }
-      45% { opacity: 1; background: rgba(255,230,153,0.22); }
+      0% { opacity: 1; background: rgba(100,223,223,0.3); }
       100% { opacity: 0; background: transparent; }
     }
 
-    .right-hero-col {
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      height: 100%; position: relative;
-    }
-    .game-logo-emblem {
-      text-align: center;
-      background: radial-gradient(ellipse at center, rgba(30, 10, 60, 0.75) 0%, transparent 75%);
-      padding: 4px 6px;
-    }
+    /* Kolom Kanan: Logo & Ilustrasi Karakter */
+    .right-hero-col { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; }
+    .game-logo-emblem { text-align: center; padding: 2px 6px; }
     .logo-top {
-      font-size: 1.35rem; font-weight: 900; letter-spacing: 1px;
-      background: linear-gradient(180deg, #ffffff 0%, #fde047 50%, #d97706 100%);
+      font-size: 1.4rem; font-weight: 900; letter-spacing: 1px;
+      background: linear-gradient(180deg, #fff 0%, #fde047 50%, #d97706 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 3px rgba(0,0,0,0.95));
-      line-height: 1;
+      filter: drop-shadow(0 3px 3px #000); line-height: 1;
     }
     .logo-sub {
-      font-size: 1.25rem; font-weight: 900; font-style: italic;
+      font-size: 1.3rem; font-weight: 900; font-style: italic;
       background: linear-gradient(180deg, #67e8f9 0%, #06b6d4 55%, #0e7490 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 3px rgba(0,0,0,0.95));
-      line-height: 1.1;
+      filter: drop-shadow(0 3px 3px #000); line-height: 1.1;
     }
     .hero-figure-wrap {
-      width: 215px; height: 270px;
-      display: flex; align-items: flex-end; justify-content: center;
+      width: 225px; height: 285px; display: flex; align-items: flex-end; justify-content: center;
       animation: heroBreath 3.2s ease-in-out infinite;
-      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.85));
+    }
+    .hero-figure-wrap img {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,0.9));
     }
     .right-hero-col.power-up .hero-figure-wrap { animation: heroStrike 0.45s ease-in-out 2; }
     @keyframes heroBreath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
     @keyframes heroStrike {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); filter: drop-shadow(0 0 22px #64dfdf); }
+      50% { transform: scale(1.07); filter: drop-shadow(0 0 24px #64dfdf); }
     }
 
+    /* Bilah Kontrol Bawah */
     .bottom-hud {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(180deg, rgba(15, 7, 30, 0.88) 0%, rgba(8, 3, 18, 0.96) 100%);
-      border-top: 1.5px solid rgba(245, 185, 66, 0.4);
-      border-radius: 14px;
-      padding: 6px 14px;
-      box-shadow: 0 -4px 16px rgba(0,0,0,0.6);
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
+      background: linear-gradient(180deg, rgba(15, 7, 30, 0.9) 0%, rgba(8, 3, 18, 0.97) 100%);
+      border-top: 1.5px solid rgba(245, 185, 66, 0.45); border-radius: 14px; padding: 6px 14px;
     }
-    .hud-left-controls {
-      display: flex; align-items: center; gap: 10px;
-    }
+    .hud-left-controls { display: flex; align-items: center; gap: 10px; }
     .round-icon-btn {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(255,255,255,0.12); border: 1.5px solid var(--gold-main);
-      color: var(--gold-light); font-weight: 900; font-size: 0.9rem;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
-    .credit-bet-stack {
-      display: flex; flex-direction: column; gap: 1px;
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.12);
+      border: 1.5px solid var(--gold-main); color: var(--gold-light); font-weight: 900; cursor: pointer;
     }
     .cb-line { font-size: 0.78rem; font-weight: 800; color: #e2e8f0; }
     .cb-line span { color: var(--gold-light); font-weight: 900; margin-left: 4px; }
-
     .hud-center-win { text-align: center; }
-    .win-big-text {
-      font-size: 1.25rem; font-weight: 900; color: var(--gold-light);
-      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
-    }
-    .win-sub-text {
-      font-size: 0.74rem; font-weight: 700; color: #cbd5e1;
-    }
-
-    .hud-right-spin {
-      display: flex; align-items: center; justify-content: flex-end; gap: 10px;
-    }
+    .win-big-text { font-size: 1.25rem; font-weight: 900; color: var(--gold-light); text-shadow: 0 2px 6px #000; }
+    .win-sub-text { font-size: 0.74rem; font-weight: 700; color: #cbd5e1; }
+    .hud-right-spin { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
     .circle-step-btn {
       width: 38px; height: 38px; border-radius: 50%;
       background: radial-gradient(circle, #3b1d6e 0%, #170930 100%);
-      border: 2px solid var(--gold-main); color: #ffffff;
-      font-size: 1.25rem; font-weight: 900; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.7);
+      border: 2px solid var(--gold-main); color: #fff; font-size: 1.25rem; font-weight: 900; cursor: pointer;
     }
     .circle-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .main-spin-orb {
       width: 66px; height: 66px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #fef08a 0%, #f59e0b 55%, #92400e 100%);
-      border: 3px solid #ffffff;
-      color: #1e0a3c; font-weight: 900; font-size: 0.78rem;
+      border: 3px solid #fff; color: #1e0a3c; font-weight: 900; font-size: 0.78rem;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 0 20px rgba(245, 185, 66, 0.75), inset 0 2px 4px #ffffff;
-      transition: transform 0.12s ease;
+      box-shadow: 0 0 20px rgba(245, 185, 66, 0.75);
     }
-    body.free-mode .main-spin-orb {
-      background: radial-gradient(circle at 35% 30%, #fbcfe8 0%, #ec4899 55%, #831843 100%);
-      color: #ffffff;
-      box-shadow: 0 0 22px rgba(236, 72, 153, 0.85);
-    }
-    .main-spin-orb:active:not(:disabled) { transform: scale(0.93); }
     .main-spin-orb:disabled { opacity: 0.55; cursor: not-allowed; }
 
     @media (max-width: 820px) {
       .main-arena { grid-template-columns: 1fr; }
-      .left-hud { flex-direction: row; justify-content: space-between; }
-      .shield-box { flex: 1; padding: 6px; }
+      .left-hud { flex-direction: row; }
+      .shield-box { flex: 1; }
       .history-panel { display: none; }
-      .right-hero-col { flex-direction: row; justify-content: space-around; height: auto; }
-      .hero-figure-wrap { width: 110px; height: 120px; }
-      .bottom-hud { grid-template-columns: 1fr; text-align: center; gap: 6px; }
+      .right-hero-col { flex-direction: row; justify-content: space-around; }
+      .hero-figure-wrap { width: 115px; height: 130px; }
+      .bottom-hud { grid-template-columns: 1fr; text-align: center; }
       .hud-left-controls, .hud-right-spin { justify-content: center; }
     }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(10,6,18,0.86); display: none;
+      position: fixed; inset: 0; background: rgba(10,6,18,0.88); display: none;
       align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
@@ -388,24 +246,16 @@
     .modal-card h2 { color: var(--gold-light); font-size: 1.02rem; margin-bottom: 10px; }
     .pay-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; font-size: 0.78rem; }
     .pay-item { background: rgba(255,255,255,0.06); padding: 6px 8px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
-    .pay-item svg { width: 32px; height: 32px; flex-shrink: 0; }
+    .pay-item img { width: 32px; height: 32px; object-fit: contain; }
     .close-modal { width: 100%; background: var(--gold-main); color: #1a0f2e; border: none; padding: 10px; border-radius: 10px; font-weight: 900; cursor: pointer; }
   </style>
 </head>
 <body>
-  <svg class="sky-bg-decor" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
-    <rect x="70" y="90" width="46" height="520" fill="#0f172a"/>
-    <rect x="60" y="80" width="66" height="18" fill="#1e293b"/>
-    <rect x="1080" y="90" width="46" height="520" fill="#0f172a"/>
-    <rect x="1070" y="80" width="66" height="18" fill="#1e293b"/>
-    <path d="M0 620 Q300 540 600 610 T1200 580 L1200 700 L0 700 Z" fill="#090d16"/>
-  </svg>
-
   <div class="game-shell">
     <div class="top-bar">
       <div class="top-badge-left">SIMULASI ARCADE GRATIS • TANPA UANG ASLI</div>
       <div class="tumble-banner">
-        <div class="tumble-title" id="tumbleTitle">SKOR RUNTUHAN</div>
+        <div class="tumble-title">SKOR RUNTUHAN</div>
         <div class="tumble-amount" id="tumbleAmount">0</div>
       </div>
       <div class="top-badge-right">GATRA NUSANTARA</div>
@@ -417,13 +267,11 @@
           <div class="shield-label">TOTAL<br>PENGALI</div>
           <div class="shield-val" id="totalMultVal">0x</div>
         </div>
-
         <div class="shield-box">
           <div class="shield-label">PUTARAN<br>GRATIS</div>
           <div class="shield-val" id="freeSpinsVal">0</div>
           <button class="auto-toggle-mini" id="autoBonusBtn" style="display:none;">⚡ AUTO: OFF</button>
         </div>
-
         <div class="history-panel">
           <div class="history-header">RIWAYAT KOMBO</div>
           <div class="history-list" id="historyList"></div>
@@ -432,8 +280,8 @@
 
       <div class="board-frame" id="boardFrame">
         <svg class="lightning-overlay" id="lightningOverlay" viewBox="0 0 360 300" preserveAspectRatio="none">
-          <polyline points="95,0 75,85 120,95 85,195 130,205 90,300" fill="none" stroke="#64dfdf" stroke-width="5" stroke-linecap="round"/>
-          <polyline points="265,0 285,75 240,90 275,185 230,200 260,300" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+          <polyline points="95,0 75,85 120,95 85,195 130,205 90,300" fill="none" stroke="#64dfdf" stroke-width="5"/>
+          <polyline points="265,0 285,75 240,90 275,185 230,200 260,300" fill="none" stroke="#fde047" stroke-width="4"/>
         </svg>
         <div class="floating-win-pop" id="floatingWinPop"><span id="floatingWinText">+0</span></div>
         <div class="grid-board" id="gridBoard"></div>
@@ -444,55 +292,8 @@
           <div class="logo-top">GATRA</div>
           <div class="logo-sub">NUSANTARA</div>
         </div>
-
         <div class="hero-figure-wrap">
-          <svg viewBox="0 0 210 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="gArmorGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fff8cc"/>
-                <stop offset="40%" stop-color="#f5b942"/>
-                <stop offset="80%" stop-color="#b45309"/>
-                <stop offset="100%" stop-color="#451a03"/>
-              </linearGradient>
-              <radialGradient id="gHeroSkin" cx="45%" cy="35%" r="60%">
-                <stop offset="0%" stop-color="#fed7aa"/>
-                <stop offset="60%" stop-color="#d97706"/>
-                <stop offset="100%" stop-color="#7c2d12"/>
-              </radialGradient>
-              <linearGradient id="gHeroCape" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#dc2626"/>
-                <stop offset="60%" stop-color="#7f1d1d"/>
-                <stop offset="100%" stop-color="#3b0764"/>
-              </linearGradient>
-              <radialGradient id="gFistAura" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="45%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="rgba(56,189,248,0)"/>
-              </radialGradient>
-            </defs>
-            <path d="M52 104 Q24 175 18 250 L192 250 Q186 175 158 104 Z" fill="url(#gHeroCape)"/>
-            <path d="M58 110 C38 118, 28 134, 34 150 C38 158, 48 152, 46 138" stroke="url(#gHeroSkin)" stroke-width="18" stroke-linecap="round" fill="none"/>
-            <circle cx="42" cy="134" r="24" fill="url(#gFistAura)"/>
-            <circle cx="42" cy="134" r="11" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.5"/>
-            <path d="M152 110 C172 128, 178 152, 172 174" stroke="url(#gHeroSkin)" stroke-width="18" stroke-linecap="round" fill="none"/>
-            <rect x="162" y="156" width="18" height="10" rx="3" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.2"/>
-            <path d="M62 96 L26 82 L38 122 L66 116 Z" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.6"/>
-            <path d="M148 96 L184 82 L172 122 L144 116 Z" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.6"/>
-            <path d="M66 96 L144 96 L134 176 L76 176 Z" fill="url(#gHeroSkin)" stroke="#7c2d12" stroke-width="1.5"/>
-            <polygon points="105,108 112,124 130,126 116,138 120,155 105,146 90,155 94,138 80,126 98,124" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.4"/>
-            <circle cx="105" cy="133" r="6" fill="#06b6d4" stroke="#ffffff" stroke-width="1.2"/>
-            <path d="M72 174 L138 174 L148 250 L62 250 Z" fill="#451a03" stroke="url(#gArmorGold)" stroke-width="2"/>
-            <path d="M92 174 L118 174 L124 250 L86 250 Z" fill="#991b1b" stroke="url(#gArmorGold)" stroke-width="1.5"/>
-            <rect x="70" y="168" width="70" height="14" rx="4" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.5"/>
-            <rect x="95" y="80" width="20" height="18" rx="4" fill="url(#gHeroSkin)"/>
-            <path d="M80 56 C80 38, 130 38, 130 56 C130 76, 118 86, 105 86 C92 86, 80 76, 80 56 Z" fill="url(#gHeroSkin)" stroke="#7c2d12" stroke-width="1.3"/>
-            <path d="M87 56 L98 59 M123 56 L112 59" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="93" cy="62" r="2.8" fill="#ffffff"/><circle cx="93" cy="62" r="1.6" fill="#0284c7"/>
-            <circle cx="117" cy="62" r="2.8" fill="#ffffff"/><circle cx="117" cy="62" r="1.6" fill="#0284c7"/>
-            <path d="M94 72 Q105 68 116 72" stroke="#1c1917" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-            <path d="M76 50 L80 22 L94 28 L105 10 L116 28 L130 22 L134 50 Z" fill="url(#gArmorGold)" stroke="#451a03" stroke-width="1.8" stroke-linejoin="round"/>
-            <polygon points="105,26 111,34 105,42 99,34" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2"/>
-          </svg>
+          <img id="heroImg" src="assets/hero-arya.png" alt="Arya Bima" />
         </div>
       </div>
     </div>
@@ -501,17 +302,15 @@
       <div class="hud-left-controls">
         <button class="round-icon-btn" id="infoBtn" title="Panduan">i</button>
         <button class="round-icon-btn" id="soundBtn" title="Suara">🔊</button>
-        <div class="credit-bet-stack">
+        <div>
           <div class="cb-line">POIN <span id="pointsVal">10.000</span></div>
           <div class="cb-line">ENERGI <span id="costVal">100</span></div>
         </div>
       </div>
-
       <div class="hud-center-win">
         <div class="win-big-text" id="mainBannerText">SIAP MEMUTAR ARTEFAK</div>
         <div class="win-sub-text" id="subBannerText">4+ Scatter memicu 15 Putaran Gratis</div>
       </div>
-
       <div class="hud-right-spin">
         <button class="circle-step-btn" id="decBtn">−</button>
         <button class="main-spin-orb" id="spinBtn">
@@ -528,8 +327,8 @@
       <h2>Panduan & Nilai Artefak (Min. 8 Kembar)</h2>
       <div class="pay-list" id="payList"></div>
       <p style="font-size:0.76rem; color:#cbd5e1; margin-bottom:12px; line-height:1.45;">
-        • <strong>Sistem Pay-Anywhere:</strong> Munculkan 8 atau lebih simbol kembar di posisi mana saja untuk mencetak poin dan memicu runtuhan beruntun.<br>
-        • <strong>Potret Kesatria (Scatter):</strong> Munculkan 4+ Scatter untuk memicu <strong>15 Putaran Gratis</strong> dengan pengali kumulatif.<br>
+        • <strong>Sistem Pay-Anywhere:</strong> Munculkan 8 atau lebih simbol kembar di posisi mana saja untuk mencetak poin.<br>
+        • <strong>Potret Kesatria (Scatter):</strong> Munculkan 4+ Scatter untuk memicu <strong>15 Putaran Gratis</strong>.<br>
         • <strong>Hiburan Murni:</strong> Tanpa uang asli, deposit, atau penarikan.
       </p>
       <button class="close-modal" id="closeModalBtn">Tutup Panduan</button>
@@ -537,96 +336,36 @@
   </div>
 
   <script>
-    const SVG_ART = {
-      delima: `<svg class="svg-sym" viewBox="0 0 64 64">
-        <defs>
-          <linearGradient id="gFrame1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3b0"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
-          <radialGradient id="gRuby" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffc2d1"/><stop offset="45%" stop-color="#e11d48"/><stop offset="100%" stop-color="#4c0519"/></radialGradient>
-        </defs>
-        <polygon points="20,6 44,6 58,20 58,44 44,58 20,58 6,44 6,20" fill="url(#gFrame1)" stroke="#451a03" stroke-width="2"/>
-        <circle cx="32" cy="6" r="2.5" fill="#fef08a"/><circle cx="32" cy="58" r="2.5" fill="#fef08a"/>
-        <circle cx="6" cy="32" r="2.5" fill="#fef08a"/><circle cx="58" cy="32" r="2.5" fill="#fef08a"/>
-        <polygon points="23,14 41,14 50,23 50,41 41,50 23,50 14,41 14,23" fill="url(#gRuby)" stroke="#fff1f2" stroke-width="1.2"/>
-        <polygon points="26,20 38,20 44,26 44,38 38,44 26,44 20,38 20,26" fill="none" stroke="#fda4af" stroke-width="1"/>
-        <polygon points="22,16 36,16 24,32 16,24" fill="#ffffff" opacity="0.45"/>
-      </svg>`,
+    // Generator SVG Darurat Jika File Gambar PNG di assets/ Belum Diunggah
+    function makeFallbackDataUri(label, color1, color2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <defs><radialGradient id="g" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="${color1}"/><stop offset="100%" stop-color="${color2}"/></radialGradient></defs>
+        <polygon points="36,10 84,10 110,36 110,84 84,110 36,110 10,84 10,36" fill="#f59e0b" stroke="#451a03" stroke-width="4"/>
+        <polygon points="40,20 80,20 100,40 100,80 80,100 40,100 20,80 20,40" fill="url(#g)" stroke="#fef08a" stroke-width="2"/>
+        <text x="60" y="66" font-family="sans-serif" font-size="14" font-weight="900" fill="#fff" text-anchor="middle" stroke="#000" stroke-width="0.6">${label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
 
-      singa: `<svg class="svg-sym" viewBox="0 0 64 64">
-        <defs>
-          <linearGradient id="gLion" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#713f12"/></linearGradient>
-        </defs>
-        <rect x="10" y="48" width="44" height="8" rx="2" fill="url(#gLion)" stroke="#422006" stroke-width="1.6"/>
-        <path d="M18 48 L20 32 C16 28, 16 18, 24 14 C30 10, 38 14, 38 22 L44 34 L46 48 Z" fill="url(#gLion)" stroke="#422006" stroke-width="1.6" stroke-linejoin="round"/>
-        <circle cx="25" cy="21" r="7" fill="url(#gLion)" stroke="#422006" stroke-width="1.3"/>
-        <circle cx="23" cy="19" r="1.5" fill="#dc2626"/>
-        <path d="M20 26 C24 28, 28 28, 32 25" stroke="#fef08a" stroke-width="1.4" fill="none"/>
-      </svg>`,
-
-      safir: `<svg class="svg-sym" viewBox="0 0 64 64">
-        <defs>
-          <linearGradient id="gSapphire" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bae6fd"/><stop offset="45%" stop-color="#2563eb"/><stop offset="100%" stop-color="#172554"/></linearGradient>
-        </defs>
-        <polygon points="32,5 59,32 32,59 5,32" fill="url(#gFrame1)" stroke="#451a03" stroke-width="2"/>
-        <polygon points="32,13 51,32 32,51 13,32" fill="url(#gSapphire)" stroke="#e0f2fe" stroke-width="1.2"/>
-        <polygon points="32,20 44,32 32,44 20,32" fill="none" stroke="#93c5fd" stroke-width="1"/>
-        <polygon points="32,14 43,31 24,31" fill="#ffffff" opacity="0.45"/>
-      </svg>`,
-
-      topaz: `<svg class="svg-sym" viewBox="0 0 64 64">
-        <defs>
-          <radialGradient id="gTopaz" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#78350f"/></radialGradient>
-        </defs>
-        <circle cx="32" cy="32" r="25" fill="url(#gFrame1)" stroke="#451a03" stroke-width="2"/>
-        <polygon points="32,12 48,22 48,42 32,52 16,42 16,22" fill="url(#gTopaz)" stroke="#fef08a" stroke-width="1.3"/>
-        <polygon points="32,13 46,23 26,34 18,23" fill="#ffffff" opacity="0.45"/>
-      </svg>`,
-
-      lonceng: `<svg class="svg-sym" viewBox="0 0 64 64">
-        <defs>
-          <radialGradient id="gTurq" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#cffafe"/><stop offset="50%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#164e63"/></radialGradient>
-        </defs>
-        <path d="M36 12 L48 6 L54 12 L42 18 Z" fill="#dc2626" stroke="#450a0a" stroke-width="1.2"/>
-        <circle cx="30" cy="34" r="21" fill="url(#gFrame1)" stroke="#451a03" stroke-width="2"/>
-        <circle cx="30" cy="34" r="14" fill="url(#gTurq)" stroke="#ecfeff" stroke-width="1.3"/>
-        <circle cx="26" cy="29" r="3.5" fill="#ffffff" opacity="0.65"/>
-      </svg>`,
-
-      zamrud: `<svg class="svg-sym" viewBox="0 0 64 64">
-        <defs>
-          <linearGradient id="gEmerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="50%" stop-color="#10b981"/><stop offset="100%" stop-color="#064e3b"/></linearGradient>
-        </defs>
-        <path d="M24 14 L40 14 L46 24 L46 48 C46 53, 18 53, 18 48 L18 24 Z" fill="url(#gEmerald)" stroke="#022c22" stroke-width="1.8"/>
-        <rect x="22" y="10" width="20" height="6" rx="2" fill="url(#gFrame1)" stroke="#451a03" stroke-width="1.4"/>
-        <rect x="18" y="44" width="28" height="6" rx="2" fill="url(#gFrame1)" stroke="#451a03" stroke-width="1.4"/>
-        <ellipse cx="26" cy="28" rx="4" ry="8" fill="#ffffff" opacity="0.42"/>
-      </svg>`,
-
-      kecubung: `<svg class="svg-sym" viewBox="0 0 64 64">
-        <defs>
-          <linearGradient id="gAmethyst" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="50%" stop-color="#9333ea"/><stop offset="100%" stop-color="#3b0764"/></linearGradient>
-        </defs>
-        <polygon points="32,6 56,26 46,56 18,56 8,26" fill="url(#gFrame1)" stroke="#451a03" stroke-width="2"/>
-        <polygon points="32,14 48,28 41,49 23,49 16,28" fill="url(#gAmethyst)" stroke="#f3e8ff" stroke-width="1.2"/>
-        <polygon points="32,15 44,28 24,35 18,28" fill="#ffffff" opacity="0.45"/>
-      </svg>`,
-
-      petir: `<svg class="svg-sym" viewBox="0 0 64 64">
-        <defs>
-          <radialGradient id="gOrbBlue" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient>
-        </defs>
-        <circle cx="32" cy="30" r="23" fill="url(#gOrbBlue)" stroke="#bae6fd" stroke-width="2"/>
-        <polygon points="36,10 19,32 31,32 26,50 45,27 33,27" fill="#fef08a" stroke="#92400e" stroke-width="1.3"/>
-      </svg>`,
-
-      scatter: `<svg class="svg-sym" viewBox="0 0 64 64">
-        <rect x="4" y="4" width="56" height="56" rx="8" fill="#7f1d1d" stroke="#fde047" stroke-width="2.5"/>
-        <circle cx="32" cy="34" r="15" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.2"/>
-        <path d="M16 26 L20 10 L28 16 L32 6 L36 16 L44 10 L48 26 Z" fill="#f59e0b" stroke="#451a03" stroke-width="1.4"/>
-        <path d="M23 32 L29 34 M41 32 L35 34" stroke="#1c1917" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="26" cy="36" r="1.8" fill="#0284c7"/><circle cx="38" cy="36" r="1.8" fill="#0284c7"/>
-        <path d="M26 42 Q32 39 38 42" stroke="#1c1917" stroke-width="2" fill="none"/>
-      </svg>`
+    const FALLBACKS = {
+      delima: makeFallbackDataUri('DELIMA', '#fb7185', '#881337'),
+      singa: makeFallbackDataUri('SINGA', '#fde047', '#854d0e'),
+      safir: makeFallbackDataUri('SAFIR', '#60a5fa', '#1e3a8a'),
+      lonceng: makeFallbackDataUri('CAKRA', '#22d3ee', '#155e75'),
+      topaz: makeFallbackDataUri('TOPAZ', '#fbbf24', '#78350f'),
+      zamrud: makeFallbackDataUri('ZAMRUD', '#34d399', '#065f46'),
+      kecubung: makeFallbackDataUri('UNGU', '#c084fc', '#4c1d95'),
+      petir: makeFallbackDataUri('PETIR', '#38bdf8', '#1d4ed8'),
+      scatter: makeFallbackDataUri('SCATTER', '#f43f5e', '#4c0519'),
+      hero: makeFallbackDataUri('ARYA', '#f59e0b', '#312e81')
     };
+
+    const heroImgEl = document.getElementById('heroImg');
+    heroImgEl.onerror = () => { heroImgEl.src = FALLBACKS.hero; };
+
+    function getSymbolImgTag(id, className = 'sym-img') {
+      return `<img class="${className}" src="assets/sym-${id}.png" onerror="this.onerror=null;this.src='${FALLBACKS[id]}';" alt="${id}" />`;
+    }
 
     const SYMBOLS = [
       { id: 'delima', name: 'Delima Mahkota', base: 5.0, weight: 8 },
@@ -645,13 +384,12 @@
     const boardFrameEl = document.getElementById('boardFrame'), lightningOverlayEl = document.getElementById('lightningOverlay');
     const heroColEl = document.getElementById('heroCol'), gridBoardEl = document.getElementById('gridBoard');
     const pointsValEl = document.getElementById('pointsVal'), costValEl = document.getElementById('costVal');
-    const tumbleTitleEl = document.getElementById('tumbleTitle'), tumbleAmountEl = document.getElementById('tumbleAmount');
-    const totalMultValEl = document.getElementById('totalMultVal'), freeSpinsValEl = document.getElementById('freeSpinsVal');
-    const autoBonusBtn = document.getElementById('autoBonusBtn'), historyListEl = document.getElementById('historyList');
-    const floatingWinPopEl = document.getElementById('floatingWinPop'), floatingWinTextEl = document.getElementById('floatingWinText');
-    const mainBannerTextEl = document.getElementById('mainBannerText'), subBannerTextEl = document.getElementById('subBannerText');
-    const spinBtn = document.getElementById('spinBtn'), spinBtnLabelEl = document.getElementById('spinBtnLabel');
-    const decBtn = document.getElementById('decBtn'), incBtn = document.getElementById('incBtn');
+    const tumbleAmountEl = document.getElementById('tumbleAmount'), totalMultValEl = document.getElementById('totalMultVal');
+    const freeSpinsValEl = document.getElementById('freeSpinsVal'), autoBonusBtn = document.getElementById('autoBonusBtn');
+    const historyListEl = document.getElementById('historyList'), floatingWinPopEl = document.getElementById('floatingWinPop');
+    const floatingWinTextEl = document.getElementById('floatingWinText'), mainBannerTextEl = document.getElementById('mainBannerText');
+    const subBannerTextEl = document.getElementById('subBannerText'), spinBtn = document.getElementById('spinBtn');
+    const spinBtnLabelEl = document.getElementById('spinBtnLabel'), decBtn = document.getElementById('decBtn'), incBtn = document.getElementById('incBtn');
     const soundBtn = document.getElementById('soundBtn'), infoBtn = document.getElementById('infoBtn');
     const infoModal = document.getElementById('infoModal'), closeModalBtn = document.getElementById('closeModalBtn'), payListEl = document.getElementById('payList');
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -676,7 +414,7 @@
     function addHistoryEntry(symId, qty, score) {
       const row = document.createElement('div');
       row.className = 'history-row';
-      row.innerHTML = `<span class="history-qty">${qty}x</span>${SVG_ART[symId]}<span class="history-pts">+${score.toLocaleString('id-ID')}</span>`;
+      row.innerHTML = `<span class="history-qty">${qty}x</span>${getSymbolImgTag(symId, '')}<span class="history-pts">+${score.toLocaleString('id-ID')}</span>`;
       historyListEl.prepend(row);
       while (historyListEl.children.length > 4) historyListEl.removeChild(historyListEl.lastChild);
     }
@@ -713,7 +451,7 @@
       renderBoard(true);
     }
 
-    function renderBoard(animateAll = false, matchedCoords = new Set(), highlightMult = false, highlightScatter = false) {
+    function renderBoard(animateAll = false, matchedCoords = new Set()) {
       gridBoardEl.innerHTML = '';
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
@@ -722,15 +460,11 @@
           if (animateAll || item?.isNew) { cell.classList.add('drop-in'); if (item) item.isNew = false; }
           if (matchedCoords.has(`${c},${r}`)) cell.classList.add('matched');
           if (item && item.isScatter) {
-            cell.classList.add('scatter-cell');
-            if (highlightScatter) cell.classList.add('scatter-trigger');
-            cell.innerHTML = `${SVG_ART.scatter}<div class="sym-tag scatter-tag">SCATTER</div>`;
+            cell.innerHTML = `${getSymbolImgTag('scatter')}<div class="sym-tag scatter-tag">SCATTER</div>`;
           } else if (item && item.isMultiplier) {
-            cell.classList.add('multiplier-cell');
-            if (highlightMult) cell.classList.add('multiplier-active');
-            cell.innerHTML = `${SVG_ART.petir}<div class="sym-tag">${item.mult}x</div>`;
+            cell.innerHTML = `${getSymbolImgTag('petir')}<div class="sym-tag">${item.mult}x</div>`;
           } else if (item) {
-            cell.innerHTML = SVG_ART[item.id] || '';
+            cell.innerHTML = getSymbolImgTag(item.id);
           }
           gridBoardEl.appendChild(cell);
         }
@@ -741,27 +475,16 @@
       const currentCost = COST_STEPS[costIndex];
       const inFreeMode = freeSpinsLeft > 0;
       if (!inFreeMode) autoFreeSpin = false;
-
       document.body.classList.toggle('free-mode', inFreeMode);
       freeSpinsValEl.textContent = freeSpinsLeft;
       totalMultValEl.textContent = `${cumulativeMult}x`;
-
       autoBonusBtn.style.display = inFreeMode ? 'block' : 'none';
       autoBonusBtn.classList.toggle('active', autoFreeSpin);
       autoBonusBtn.textContent = autoFreeSpin ? '⏸ AUTO: ON' : '⚡ AUTO: OFF';
-
       pointsValEl.textContent = points.toLocaleString('id-ID');
       costValEl.textContent = currentCost.toLocaleString('id-ID');
       localStorage.setItem('gatra_points', points);
-
-      if (inFreeMode) {
-        spinBtnLabelEl.textContent = autoFreeSpin ? 'AUTO' : 'GRATIS';
-      } else if (points < COST_STEPS[0] && !isSpinning) {
-        spinBtnLabelEl.textContent = 'RESET';
-      } else {
-        spinBtnLabelEl.textContent = 'PUTAR';
-      }
-
+      spinBtnLabelEl.textContent = inFreeMode ? (autoFreeSpin ? 'AUTO' : 'GRATIS') : (points < COST_STEPS[0] && !isSpinning ? 'RESET' : 'PUTAR');
       spinBtn.disabled = isSpinning;
       decBtn.disabled = isSpinning || inFreeMode || costIndex === 0;
       incBtn.disabled = isSpinning || inFreeMode || costIndex === COST_STEPS.length - 1;
@@ -772,16 +495,12 @@
     async function handleSpin() {
       if (isSpinning) return;
       const inFreeMode = freeSpinsLeft > 0;
-
       if (!inFreeMode && points < COST_STEPS[0]) {
         points = 10000;
         mainBannerTextEl.textContent = 'POIN HIBURAN DIISI ULANG +10.000';
-        subBannerTextEl.textContent = 'Siap melanjutkan petualangan';
-        playTone(520, 'triangle', 0.25);
         updateUI();
         return;
       }
-
       const cost = COST_STEPS[costIndex];
       if (!inFreeMode && points < cost) { costIndex = 0; updateUI(); return; }
 
@@ -790,9 +509,7 @@
       tumbleAmountEl.textContent = '0';
       if (inFreeMode) freeSpinsLeft--;
       else points -= cost;
-
       mainBannerTextEl.textContent = inFreeMode ? `PUTARAN GRATIS (SISA ${freeSpinsLeft})` : 'MEMUTAR ARTEFAK...';
-      subBannerTextEl.textContent = 'Kumpulkan 8+ artefak kembar atau 4+ Scatter';
       updateUI();
 
       playTone(260, 'sine', 0.1);
@@ -848,24 +565,17 @@
       let finalRoundScore = baseRoundScore;
       if (baseRoundScore > 0) {
         let boardMult = 0;
-        for (let c = 0; c < COLS; c++) {
-          for (let r = 0; r < ROWS; r++) {
-            if (board[c][r]?.isMultiplier) boardMult += board[c][r].mult;
-          }
-        }
+        for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (board[c][r]?.isMultiplier) boardMult += board[c][r].mult;
         if (inFreeMode && boardMult > 0) cumulativeMult += boardMult;
         const activeMult = inFreeMode ? (boardMult > 0 ? cumulativeMult : 0) : boardMult;
 
         if (activeMult > 0) {
           if (!inFreeMode) totalMultValEl.textContent = `${activeMult}x`;
           triggerLightningEffect();
-          renderBoard(false, new Set(), true);
           mainBannerTextEl.textContent = `⚡ SAMBARAN PETIR ${activeMult}x!`;
-          subBannerTextEl.textContent = `${baseRoundScore.toLocaleString('id-ID')} × ${activeMult}x`;
           await sleep(880);
           finalRoundScore = baseRoundScore * activeMult;
         }
-
         points += finalRoundScore;
         tumbleAmountEl.textContent = finalRoundScore.toLocaleString('id-ID');
         mainBannerTextEl.textContent = `MENANG +${finalRoundScore.toLocaleString('id-ID')}`;
@@ -875,36 +585,23 @@
       }
 
       let scatterCount = 0;
-      for (let c = 0; c < COLS; c++) {
-        for (let r = 0; r < ROWS; r++) if (board[c][r]?.isScatter) scatterCount++;
-      }
+      for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (board[c][r]?.isScatter) scatterCount++;
 
       if (!inFreeMode && scatterCount >= 4) {
-        freeSpinsLeft = 15;
-        cumulativeMult = 0;
+        freeSpinsLeft = 15; cumulativeMult = 0;
         const scatterBonus = cost * (scatterCount === 4 ? 3 : scatterCount === 5 ? 5 : 10);
         points += scatterBonus;
-        renderBoard(false, new Set(), false, true);
-        [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.24, 0.11), i * 95));
         mainBannerTextEl.textContent = `🌸 ${scatterCount} SCATTER! +15 PUTARAN GRATIS`;
-        subBannerTextEl.textContent = `Bonus +${scatterBonus.toLocaleString('id-ID')} & Pengali Kumulatif aktif`;
         await sleep(1100);
       } else if (inFreeMode && scatterCount >= 3) {
         freeSpinsLeft += 5;
-        renderBoard(false, new Set(), false, true);
         mainBannerTextEl.textContent = `🌸 +5 PUTARAN GRATIS TAMBAHAN`;
         await sleep(900);
       }
 
-      if (inFreeMode && freeSpinsLeft === 0) {
-        autoFreeSpin = false;
-        subBannerTextEl.textContent = `Putaran Gratis selesai • Pengali akhir ${cumulativeMult}x`;
-        cumulativeMult = 0;
-      }
-
+      if (inFreeMode && freeSpinsLeft === 0) { autoFreeSpin = false; cumulativeMult = 0; }
       isSpinning = false;
       updateUI();
-
       if (autoFreeSpin && freeSpinsLeft > 0) {
         await sleep(650);
         if (autoFreeSpin && freeSpinsLeft > 0 && !isSpinning) handleSpin();
@@ -917,7 +614,6 @@
       updateUI();
       if (autoFreeSpin && !isSpinning) handleSpin();
     });
-
     spinBtn.addEventListener('click', handleSpin);
     decBtn.addEventListener('click', () => { if (costIndex > 0) { costIndex--; playTone(300, 'sine', 0.06); updateUI(); } });
     incBtn.addEventListener('click', () => { if (costIndex < COST_STEPS.length - 1) { costIndex++; playTone(380, 'sine', 0.06); updateUI(); } });
@@ -926,8 +622,8 @@
     closeModalBtn.addEventListener('click', () => infoModal.classList.remove('open'));
     infoModal.addEventListener('click', (e) => { if (e.target === infoModal) infoModal.classList.remove('open'); });
     payListEl.innerHTML = [
-      ...SYMBOLS.map((s) => `<div class="pay-item">${SVG_ART[s.id]}<div><strong>${s.name}</strong><br><span style="color:#fde047">Dasar ${s.base}x</span></div></div>`),
-      `<div class="pay-item">${SVG_ART.scatter}<div><strong>Potret Kesatria</strong><br><span style="color:#f472b6">4+ = 15 Gratis</span></div></div>`
+      ...SYMBOLS.map((s) => `<div class="pay-item">${getSymbolImgTag(s.id, '')}<div><strong>${s.name}</strong><br><span style="color:#fde047">Dasar ${s.base}x</span></div></div>`),
+      `<div class="pay-item">${getSymbolImgTag('scatter', '')}<div><strong>Potret Kesatria</strong><br><span style="color:#f472b6">4+ = 15 Gratis</span></div></div>`
     ].join('');
     initBoard();
     updateUI();
