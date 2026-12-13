@@ -19,60 +19,67 @@
       min-height: 100dvh;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       overflow-x: hidden;
-      background-color: #140926;
-      background-image:
-        radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.28) 0%, transparent 52%),
-        linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(19, 7, 36, 0.88) 100%),
-        url('assets/bg-temple.webp');
-      background-size: cover;
-      background-position: center;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(253, 224, 71, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 82% 45%, rgba(56, 189, 248, 0.25) 0%, transparent 42%),
+        linear-gradient(180deg, #3b5998 0%, #6b4c35 34%, #2d1647 72%, #110621 100%);
       transition: filter 0.4s ease;
     }
     body.free-mode {
-      background-image:
-        radial-gradient(circle at 50% 18%, rgba(244, 63, 94, 0.4) 0%, transparent 55%),
-        linear-gradient(180deg, rgba(76, 5, 25, 0.65) 0%, rgba(20, 4, 28, 0.92) 100%),
-        url('assets/bg-temple.webp');
+      background:
+        radial-gradient(circle at 50% 15%, rgba(244, 63, 94, 0.45) 0%, transparent 52%),
+        linear-gradient(180deg, #701a75 0%, #4c0519 52%, #14041c 100%);
+    }
+
+    /* Latar Siluet Kuil Langit & Sinar Keemasan */
+    .temple-backdrop {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .sun-rays {
+      position: absolute; top: -20%; left: 25%; width: 50%; height: 80%;
+      background: conic-gradient(from 160deg at 50% 20%, transparent 0deg, rgba(254, 240, 138, 0.16) 15deg, transparent 30deg, rgba(254, 240, 138, 0.12) 45deg, transparent 60deg);
+      filter: blur(8px);
     }
 
     .game-shell {
-      width: 100%; max-width: 1120px; padding: 8px 12px;
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1060px; padding: 8px 16px;
       display: flex; flex-direction: column; gap: 6px;
     }
 
     /* Bilah Atas */
     .top-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
-    .top-badge-left { font-size: 0.72rem; font-weight: 800; color: var(--gold-light); text-shadow: 0 2px 4px #000; }
+    .top-badge-left { font-size: 0.7rem; font-weight: 800; color: var(--gold-light); text-shadow: 0 2px 4px #000; }
     .tumble-banner {
-      background: linear-gradient(180deg, #4c1d95 0%, #240b4c 100%);
+      background: linear-gradient(180deg, #581c87 0%, #240b4c 100%);
       border: 2.5px solid var(--gold-main); border-radius: 12px;
-      padding: 4px 28px; text-align: center; min-width: 240px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.8), inset 0 1px 2px rgba(255,255,255,0.35);
+      padding: 4px 26px; text-align: center; min-width: 230px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.8), inset 0 1px 2px rgba(255,255,255,0.4);
     }
-    .tumble-title { font-size: 0.66rem; font-weight: 900; color: var(--gold-light); letter-spacing: 1.2px; }
-    .tumble-amount { font-size: 1.22rem; font-weight: 900; color: #fff; text-shadow: 0 2px 6px #000; }
-    .top-badge-right { text-align: right; font-size: 0.72rem; font-weight: 800; color: #e2e8f0; text-shadow: 0 2px 4px #000; }
+    .tumble-title { font-size: 0.65rem; font-weight: 900; color: var(--gold-light); letter-spacing: 1.2px; }
+    .tumble-amount { font-size: 1.25rem; font-weight: 900; color: #fff; text-shadow: 0 2px 6px #000; }
+    .top-badge-right { text-align: right; font-size: 0.7rem; font-weight: 800; color: var(--gold-light); text-shadow: 0 2px 4px #000; }
 
     /* Arena 3 Kolom */
-    .main-arena { display: grid; grid-template-columns: 175px 1fr 230px; gap: 10px; align-items: center; }
+    .main-arena { display: grid; grid-template-columns: 165px 1fr 215px; gap: 12px; align-items: center; }
 
     .left-hud { display: flex; flex-direction: column; gap: 8px; }
     .shield-box {
-      background: radial-gradient(circle at 50% 25%, #3b1d6e 0%, #15072b 100%);
+      background: radial-gradient(circle at 50% 25%, #4c1d95 0%, #180833 100%);
       border: 2.5px solid var(--gold-main); border-radius: 18px; padding: 8px 6px; text-align: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.75), inset 0 0 14px rgba(245,185,66,0.3);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.75), inset 0 0 14px rgba(245,185,66,0.35);
     }
-    .shield-label { font-size: 0.68rem; font-weight: 900; color: #5eead4; line-height: 1.15; text-shadow: 0 1px 3px #000; }
-    .shield-val { font-size: 1.7rem; font-weight: 900; color: var(--gold-light); text-shadow: 0 3px 6px #000; margin-top: 2px; }
+    .shield-label { font-size: 0.66rem; font-weight: 900; color: #5eead4; line-height: 1.15; text-shadow: 0 1px 3px #000; }
+    .shield-val { font-size: 1.65rem; font-weight: 900; color: var(--gold-light); text-shadow: 0 3px 6px #000; margin-top: 2px; }
     .auto-toggle-mini {
       margin-top: 5px; background: linear-gradient(180deg, #ff75a0 0%, #be185d 100%);
-      border: 1px solid #fff3b0; color: #fff; font-size: 0.66rem; font-weight: 800;
+      border: 1px solid #fff3b0; color: #fff; font-size: 0.65rem; font-weight: 800;
       padding: 4px 8px; border-radius: 8px; cursor: pointer; width: 100%;
     }
     .auto-toggle-mini.active { background: linear-gradient(180deg, #2ec4b6 0%, #0f766e 100%); }
 
     .history-panel {
-      background: linear-gradient(180deg, rgba(24, 10, 46, 0.92) 0%, rgba(12, 4, 24, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(28, 11, 54, 0.92) 0%, rgba(12, 4, 24, 0.96) 100%);
       border: 2px solid var(--gold-main); border-radius: 12px; padding: 6px; min-height: 130px;
       display: flex; flex-direction: column; gap: 4px; box-shadow: 0 6px 16px rgba(0,0,0,0.75);
     }
@@ -82,16 +89,16 @@
       display: flex; align-items: center; justify-content: space-between;
       background: rgba(255,255,255,0.07); border-radius: 6px; padding: 3px 6px;
     }
-    .history-row img { width: 20px; height: 20px; object-fit: contain; }
+    .history-row img { width: 20px; height: 20px; object-fit: cover; border-radius: 4px; }
     .history-qty { color: #cbd5e1; font-weight: 800; }
     .history-pts { color: var(--gold-light); font-weight: 900; }
 
     /* Papan 6x5 Bingkai Emas */
     .board-frame {
       position: relative;
-      background: linear-gradient(180deg, rgba(46, 18, 84, 0.94) 0%, rgba(22, 8, 44, 0.96) 100%);
+      background: linear-gradient(180deg, #3b176b 0%, #1c0938 100%);
       border: 4px solid var(--gold-main); border-radius: 16px; padding: 8px;
-      box-shadow: 0 0 0 2px #451a03, 0 16px 38px rgba(0,0,0,0.9), inset 0 0 28px rgba(0,0,0,0.8);
+      box-shadow: 0 0 0 2px #451a03, 0 16px 38px rgba(0,0,0,0.9), inset 0 0 28px rgba(0,0,0,0.85);
     }
     .board-frame.shake-board { animation: boardShake 0.42s ease-in-out; }
     @keyframes boardShake {
@@ -106,24 +113,62 @@
       gap: 5px; aspect-ratio: 6 / 5; position: relative; z-index: 4;
     }
     .cell {
-      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.25) 100%);
-      border: 1px solid rgba(245, 185, 66, 0.12); border-radius: 10px;
+      background: radial-gradient(circle, rgba(59, 23, 107, 0.5) 0%, rgba(20, 7, 42, 0.85) 100%);
+      border: 1px solid rgba(245, 185, 66, 0.14); border-radius: 10px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      position: relative; padding: 2px;
+      position: relative; overflow: hidden;
     }
     .cell.drop-in { animation: dropAnim 0.3s cubic-bezier(0.22,1,0.36,1); }
     @keyframes dropAnim { 0% { transform: translateY(-35px) scale(0.86); opacity: 0.2; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
 
     .cell.matched {
       border: 2.5px solid #fff3b0;
-      background: radial-gradient(circle, rgba(255, 230, 128, 0.48) 0%, rgba(245, 158, 11, 0.22) 100%);
-      box-shadow: 0 0 20px #fbbf24, inset 0 0 14px #fef08a;
+      box-shadow: 0 0 22px #fbbf24, inset 0 0 16px #fef08a;
       animation: glowWinCell 0.55s ease forwards; z-index: 6;
     }
     @keyframes glowWinCell {
       0% { transform: scale(1); }
       50% { transform: scale(1.08); }
       100% { transform: scale(0.1); opacity: 0; }
+    }
+
+    /* Pemangkasan Tepi Kotak pada Simbol agar Menyatu dengan Papan */
+    .sym-crop-box {
+      width: 86%; height: 86%; max-width: 72px; max-height: 72px;
+      border-radius: 12px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .sym-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.16);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.85));
+    }
+
+    /* Perbaikan Khusus Bola Petir: Zoom ke Tengah agar Teks '5x' Bawaan Hilang */
+    .cell.mult-cell .sym-crop-box {
+      border-radius: 50%;
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+    }
+    .cell.mult-cell .sym-img {
+      transform: scale(1.42) translateY(3%);
+    }
+
+    .cell.scatter-cell .sym-crop-box {
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 0 14px rgba(245, 185, 66, 0.8);
+    }
+    .cell.scatter-cell .sym-img {
+      transform: scale(1.12);
+    }
+
+    .sym-tag {
+      position: absolute; bottom: 3px; z-index: 5;
+      font-size: 0.66rem; font-weight: 900; color: #09131d;
+      background: linear-gradient(180deg, #ffffff 0%, #38bdf8 100%);
+      padding: 1px 7px; border-radius: 6px; box-shadow: 0 2px 5px #000;
+      border: 1px solid #fff;
     }
 
     .floating-win-pop {
@@ -142,50 +187,37 @@
       100% { opacity: 0; transform: scale(0.95) translateY(-16px); }
     }
 
-    .sym-img {
-      width: 90%; height: 90%; max-width: 74px; max-height: 74px;
-      object-fit: contain;
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.85));
-    }
-    .sym-tag {
-      position: absolute; bottom: 3px; font-size: 0.64rem; font-weight: 900; color: #09131d;
-      background: linear-gradient(180deg, #ffffff 0%, var(--cyan-bolt) 100%);
-      padding: 1px 6px; border-radius: 6px; box-shadow: 0 2px 4px #000;
-    }
-    .sym-tag.scatter-tag {
-      background: linear-gradient(180deg, #fef08a 0%, #d97706 100%);
-      color: #270903; border: 1px solid #fffbeb; font-size: 0.58rem;
-    }
-
     .lightning-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; opacity: 0; }
     .lightning-overlay.flash { animation: boltFlash 0.65s ease-out forwards; }
-    @keyframes boltFlash {
-      0% { opacity: 1; background: rgba(100,223,223,0.3); }
-      100% { opacity: 0; background: transparent; }
-    }
+    @keyframes boltFlash { 0% { opacity: 1; background: rgba(100,223,223,0.3); } 100% { opacity: 0; background: transparent; } }
 
-    /* Kolom Kanan: Logo & Ilustrasi Karakter */
+    /* Kolom Kanan: Logo & Karakter Arya Bima Menyatu Halus (Tanpa Kotak Persegi) */
     .right-hero-col { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; }
-    .game-logo-emblem { text-align: center; padding: 2px 6px; }
+    .game-logo-emblem { text-align: center; padding: 2px 6px; z-index: 3; }
     .logo-top {
-      font-size: 1.4rem; font-weight: 900; letter-spacing: 1px;
+      font-size: 1.42rem; font-weight: 900; letter-spacing: 1px;
       background: linear-gradient(180deg, #fff 0%, #fde047 50%, #d97706 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 3px 3px #000); line-height: 1;
     }
     .logo-sub {
-      font-size: 1.3rem; font-weight: 900; font-style: italic;
+      font-size: 1.28rem; font-weight: 900; font-style: italic;
       background: linear-gradient(180deg, #67e8f9 0%, #06b6d4 55%, #0e7490 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 3px 3px #000); line-height: 1.1;
     }
     .hero-figure-wrap {
-      width: 225px; height: 285px; display: flex; align-items: flex-end; justify-content: center;
+      width: 210px; height: 280px; display: flex; align-items: center; justify-content: center;
       animation: heroBreath 3.2s ease-in-out infinite;
+      position: relative;
     }
+    /* Masking Gradasi Melingkar agar Tepi Kotak Gambar Arya Bima Menyatu ke Latar Belakang */
     .hero-figure-wrap img {
-      width: 100%; height: 100%; object-fit: contain;
-      filter: drop-shadow(0 10px 16px rgba(0,0,0,0.9));
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      border-radius: 28px;
+      -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 62%, transparent 98%);
+      mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 62%, transparent 98%);
+      filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.45));
     }
     .right-hero-col.power-up .hero-figure-wrap { animation: heroStrike 0.45s ease-in-out 2; }
     @keyframes heroBreath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
@@ -197,8 +229,8 @@
     /* Bilah Kontrol Bawah */
     .bottom-hud {
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
-      background: linear-gradient(180deg, rgba(15, 7, 30, 0.9) 0%, rgba(8, 3, 18, 0.97) 100%);
-      border-top: 1.5px solid rgba(245, 185, 66, 0.45); border-radius: 14px; padding: 6px 14px;
+      background: linear-gradient(180deg, rgba(18, 8, 36, 0.92) 0%, rgba(8, 3, 18, 0.98) 100%);
+      border: 1.5px solid rgba(245, 185, 66, 0.45); border-radius: 14px; padding: 6px 14px;
     }
     .hud-left-controls { display: flex; align-items: center; gap: 10px; }
     .round-icon-btn {
@@ -218,7 +250,7 @@
     }
     .circle-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .main-spin-orb {
-      width: 66px; height: 66px; border-radius: 50%;
+      width: 64px; height: 64px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #fef08a 0%, #f59e0b 55%, #92400e 100%);
       border: 3px solid #fff; color: #1e0a3c; font-weight: 900; font-size: 0.78rem;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -232,7 +264,7 @@
       .shield-box { flex: 1; }
       .history-panel { display: none; }
       .right-hero-col { flex-direction: row; justify-content: space-around; }
-      .hero-figure-wrap { width: 115px; height: 130px; }
+      .hero-figure-wrap { width: 115px; height: 135px; }
       .bottom-hud { grid-template-columns: 1fr; text-align: center; }
       .hud-left-controls, .hud-right-spin { justify-content: center; }
     }
@@ -246,11 +278,22 @@
     .modal-card h2 { color: var(--gold-light); font-size: 1.02rem; margin-bottom: 10px; }
     .pay-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; font-size: 0.78rem; }
     .pay-item { background: rgba(255,255,255,0.06); padding: 6px 8px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
-    .pay-item img { width: 32px; height: 32px; object-fit: contain; }
+    .pay-item img { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; }
     .close-modal { width: 100%; background: var(--gold-main); color: #1a0f2e; border: none; padding: 10px; border-radius: 10px; font-weight: 900; cursor: pointer; }
   </style>
 </head>
 <body>
+  <div class="temple-backdrop">
+    <div class="sun-rays"></div>
+    <svg width="100%" height="100%" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" style="opacity:0.42;">
+      <rect x="45" y="60" width="52" height="580" fill="#1e132c"/>
+      <rect x="35" y="48" width="72" height="20" fill="#3b2654"/>
+      <rect x="1105" y="60" width="52" height="580" fill="#1e132c"/>
+      <rect x="1095" y="48" width="72" height="20" fill="#3b2654"/>
+      <path d="M0 610 Q280 510 600 595 T1200 550 L1200 700 L0 700 Z" fill="#130824"/>
+    </svg>
+  </div>
+
   <div class="game-shell">
     <div class="top-bar">
       <div class="top-badge-left">SIMULASI ARCADE GRATIS • TANPA UANG ASLI</div>
@@ -336,35 +379,9 @@
   </div>
 
   <script>
-    // Generator SVG Darurat Jika File Gambar PNG di assets/ Belum Diunggah
-    function makeFallbackDataUri(label, color1, color2) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <defs><radialGradient id="g" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="${color1}"/><stop offset="100%" stop-color="${color2}"/></radialGradient></defs>
-        <polygon points="36,10 84,10 110,36 110,84 84,110 36,110 10,84 10,36" fill="#f59e0b" stroke="#451a03" stroke-width="4"/>
-        <polygon points="40,20 80,20 100,40 100,80 80,100 40,100 20,80 20,40" fill="url(#g)" stroke="#fef08a" stroke-width="2"/>
-        <text x="60" y="66" font-family="sans-serif" font-size="14" font-weight="900" fill="#fff" text-anchor="middle" stroke="#000" stroke-width="0.6">${label}</text>
-      </svg>`;
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-    }
-
-    const FALLBACKS = {
-      delima: makeFallbackDataUri('DELIMA', '#fb7185', '#881337'),
-      singa: makeFallbackDataUri('SINGA', '#fde047', '#854d0e'),
-      safir: makeFallbackDataUri('SAFIR', '#60a5fa', '#1e3a8a'),
-      lonceng: makeFallbackDataUri('CAKRA', '#22d3ee', '#155e75'),
-      topaz: makeFallbackDataUri('TOPAZ', '#fbbf24', '#78350f'),
-      zamrud: makeFallbackDataUri('ZAMRUD', '#34d399', '#065f46'),
-      kecubung: makeFallbackDataUri('UNGU', '#c084fc', '#4c1d95'),
-      petir: makeFallbackDataUri('PETIR', '#38bdf8', '#1d4ed8'),
-      scatter: makeFallbackDataUri('SCATTER', '#f43f5e', '#4c0519'),
-      hero: makeFallbackDataUri('ARYA', '#f59e0b', '#312e81')
-    };
-
-    const heroImgEl = document.getElementById('heroImg');
-    heroImgEl.onerror = () => { heroImgEl.src = FALLBACKS.hero; };
-
-    function getSymbolImgTag(id, className = 'sym-img') {
-      return `<img class="${className}" src="assets/sym-${id}.png" onerror="this.onerror=null;this.src='${FALLBACKS[id]}';" alt="${id}" />`;
+    function getSymbolImgTag(id, wrap = true) {
+      const img = `<img class="sym-img" src="assets/sym-${id}.png" alt="${id}" />`;
+      return wrap ? `<div class="sym-crop-box">${img}</div>` : img;
     }
 
     const SYMBOLS = [
@@ -414,7 +431,7 @@
     function addHistoryEntry(symId, qty, score) {
       const row = document.createElement('div');
       row.className = 'history-row';
-      row.innerHTML = `<span class="history-qty">${qty}x</span>${getSymbolImgTag(symId, '')}<span class="history-pts">+${score.toLocaleString('id-ID')}</span>`;
+      row.innerHTML = `<span class="history-qty">${qty}x</span>${getSymbolImgTag(symId, false)}<span class="history-pts">+${score.toLocaleString('id-ID')}</span>`;
       historyListEl.prepend(row);
       while (historyListEl.children.length > 4) historyListEl.removeChild(historyListEl.lastChild);
     }
@@ -460,8 +477,10 @@
           if (animateAll || item?.isNew) { cell.classList.add('drop-in'); if (item) item.isNew = false; }
           if (matchedCoords.has(`${c},${r}`)) cell.classList.add('matched');
           if (item && item.isScatter) {
-            cell.innerHTML = `${getSymbolImgTag('scatter')}<div class="sym-tag scatter-tag">SCATTER</div>`;
+            cell.classList.add('scatter-cell');
+            cell.innerHTML = getSymbolImgTag('scatter');
           } else if (item && item.isMultiplier) {
+            cell.classList.add('mult-cell');
             cell.innerHTML = `${getSymbolImgTag('petir')}<div class="sym-tag">${item.mult}x</div>`;
           } else if (item) {
             cell.innerHTML = getSymbolImgTag(item.id);
@@ -622,8 +641,8 @@
     closeModalBtn.addEventListener('click', () => infoModal.classList.remove('open'));
     infoModal.addEventListener('click', (e) => { if (e.target === infoModal) infoModal.classList.remove('open'); });
     payListEl.innerHTML = [
-      ...SYMBOLS.map((s) => `<div class="pay-item">${getSymbolImgTag(s.id, '')}<div><strong>${s.name}</strong><br><span style="color:#fde047">Dasar ${s.base}x</span></div></div>`),
-      `<div class="pay-item">${getSymbolImgTag('scatter', '')}<div><strong>Potret Kesatria</strong><br><span style="color:#f472b6">4+ = 15 Gratis</span></div></div>`
+      ...SYMBOLS.map((s) => `<div class="pay-item">${getSymbolImgTag(s.id, false)}<div><strong>${s.name}</strong><br><span style="color:#fde047">Dasar ${s.base}x</span></div></div>`),
+      `<div class="pay-item">${getSymbolImgTag('scatter', false)}<div><strong>Potret Kesatria</strong><br><span style="color:#f472b6">4+ = 15 Gratis</span></div></div>`
     ].join('');
     initBoard();
     updateUI();
