@@ -51,21 +51,41 @@
     }
     .icon-btn:active { transform: scale(0.95); }
 
-    /* Bilah Status Babak Bonus / Putaran Gratis */
+    /* Bilah Status Babak Bonus + Tombol Auto-Spin */
     .bonus-bar {
       display: none;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr auto;
       gap: 8px;
+      align-items: center;
       background: linear-gradient(90deg, rgba(255, 77, 141, 0.25), rgba(245, 185, 66, 0.25));
       border: 1.5px solid var(--scatter-pink);
       border-radius: 12px;
-      padding: 8px 14px;
+      padding: 8px 12px;
       box-shadow: 0 0 18px rgba(255, 77, 141, 0.35);
     }
     .bonus-bar.active { display: grid; }
     .bonus-item { text-align: center; }
-    .bonus-label { font-size: 0.66rem; text-transform: uppercase; color: #ffb3cf; font-weight: 700; }
+    .bonus-label { font-size: 0.64rem; text-transform: uppercase; color: #ffb3cf; font-weight: 700; }
     .bonus-value { font-size: 1.05rem; font-weight: 900; color: var(--gold-bright); }
+    .auto-bonus-btn {
+      background: rgba(14, 7, 24, 0.75);
+      border: 1.5px solid var(--gold-bright);
+      color: var(--gold-bright);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .auto-bonus-btn.running {
+      background: linear-gradient(180deg, #2ec4b6 0%, #168aad 100%);
+      border-color: #ffffff;
+      color: #09151e;
+      box-shadow: 0 0 14px rgba(46, 196, 182, 0.65);
+    }
+    .auto-bonus-btn:active { transform: scale(0.95); }
 
     .stage-layout { display: grid; grid-template-columns: 1fr 185px; gap: 12px; align-items: stretch; }
     @media (max-width: 680px) {
@@ -229,16 +249,17 @@
       </div>
     </div>
 
-    <!-- Bilah Babak Putaran Gratis (Aktif saat 4+ Scatter) -->
+    <!-- Bilah Babak Putaran Gratis + Tombol Auto-Spin -->
     <div class="bonus-bar" id="bonusBar">
       <div class="bonus-item">
-        <div class="bonus-label">Sisa Putaran Gratis</div>
+        <div class="bonus-label">Sisa Putaran</div>
         <div class="bonus-value" id="freeSpinsLeftVal">0</div>
       </div>
       <div class="bonus-item">
-        <div class="bonus-label">Total Pengali Kumulatif</div>
+        <div class="bonus-label">Pengali Kumulatif</div>
         <div class="bonus-value" id="cumMultVal">0x</div>
       </div>
+      <button class="auto-bonus-btn" id="autoBonusBtn">⚡ Auto Gratis: OFF</button>
     </div>
 
     <div class="banner">
@@ -318,8 +339,8 @@
       <div class="pay-list" id="payList"></div>
       <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px; line-height:1.45;">
         • <strong>Pusaka Cakra (Scatter):</strong> Munculkan 4 atau lebih simbol Scatter di mana saja untuk memicu <strong>15 Putaran Gratis</strong> (3+ Scatter saat bonus menambah +5 putaran).<br>
-        • <strong>Pengali Kumulatif Bonus:</strong> Selama Putaran Gratis, setiap Mustika Petir yang ikut mencetak skor akan ditabung ke <strong>Total Pengali Kumulatif</strong> untuk menggandakan kemenangan berikutnya.<br>
-        • <strong>Sistem Pay-Anywhere:</strong> Minimal 8 artefak sama di posisi mana saja pada papan 6x5.
+        • <strong>Auto Gratis:</strong> Tekan tombol <strong>⚡ Auto Gratis</strong> saat babak bonus untuk menjalankan seluruh sisa Putaran Gratis secara otomatis.<br>
+        • <strong>Pengali Kumulatif Bonus:</strong> Setiap Mustika Petir yang ikut mencetak skor selama Putaran Gratis akan ditabung untuk menggandakan kemenangan berikutnya.
       </p>
       <button class="close-modal" id="closeModalBtn">Mengerti & Lanjutkan</button>
     </div>
@@ -348,13 +369,14 @@
     const MULTIPLIER_VALUES = [2, 3, 5, 8, 10, 15, 25, 50, 100];
     const ROWS = 5, COLS = 6, COST_STEPS = [50, 100, 200, 500, 1000];
     let costIndex = 1, points = Number(localStorage.getItem('gatra_points')) || 10000, isSpinning = false, soundEnabled = true, board = [];
-    let freeSpinsLeft = 0, cumulativeMult = 0;
+    let freeSpinsLeft = 0, cumulativeMult = 0, autoFreeSpin = false;
 
     const boardWrapperEl = document.getElementById('boardWrapper'), lightningOverlayEl = document.getElementById('lightningOverlay');
     const heroCardEl = document.getElementById('heroCard'), heroQuoteEl = document.getElementById('heroQuote'), gridBoardEl = document.getElementById('gridBoard');
     const pointsValEl = document.getElementById('pointsVal'), costValEl = document.getElementById('costVal'), roundWinValEl = document.getElementById('roundWinVal');
     const bannerMainEl = document.getElementById('bannerMain'), bannerSubEl = document.getElementById('bannerSub');
     const bonusBarEl = document.getElementById('bonusBar'), freeSpinsLeftValEl = document.getElementById('freeSpinsLeftVal'), cumMultValEl = document.getElementById('cumMultVal');
+    const autoBonusBtn = document.getElementById('autoBonusBtn');
     const spinBtn = document.getElementById('spinBtn'), decBtn = document.getElementById('decBtn'), incBtn = document.getElementById('incBtn');
     const soundBtn = document.getElementById('soundBtn'), infoBtn = document.getElementById('infoBtn'), infoModal = document.getElementById('infoModal');
     const closeModalBtn = document.getElementById('closeModalBtn'), payListEl = document.getElementById('payList');
@@ -436,17 +458,26 @@
     function updateUI() {
       const currentCost = COST_STEPS[costIndex];
       const inFreeMode = freeSpinsLeft > 0;
+      if (!inFreeMode) autoFreeSpin = false;
+
       document.body.classList.toggle('free-mode', inFreeMode);
       bonusBarEl.classList.toggle('active', inFreeMode);
       freeSpinsLeftValEl.textContent = freeSpinsLeft;
       cumMultValEl.textContent = `${cumulativeMult}x`;
+
+      autoBonusBtn.classList.toggle('running', autoFreeSpin);
+      autoBonusBtn.textContent = autoFreeSpin ? '⏸ Auto Gratis: ON' : '⚡ Auto Gratis: OFF';
 
       pointsValEl.textContent = points.toLocaleString('id-ID');
       costValEl.textContent = currentCost.toLocaleString('id-ID');
       localStorage.setItem('gatra_points', points);
 
       if (inFreeMode) {
-        spinBtn.textContent = isSpinning ? 'PUTARAN GRATIS...' : `PUTAR GRATIS (${freeSpinsLeft})`;
+        if (autoFreeSpin) {
+          spinBtn.textContent = `AUTO GRATIS BERJALAN (${freeSpinsLeft})`;
+        } else {
+          spinBtn.textContent = isSpinning ? 'PUTARAN GRATIS...' : `PUTAR GRATIS (${freeSpinsLeft})`;
+        }
       } else if (points < COST_STEPS[0] && !isSpinning) {
         spinBtn.textContent = 'RESET POIN (10.000)';
       } else {
@@ -598,8 +629,8 @@
         renderBoard(false, new Set(), false, true);
         playScatterFanfare();
         bannerMainEl.textContent = `🌸 ${scatterCount} PUSAKA CAKRA! +15 PUTARAN GRATIS!`;
-        bannerSubEl.textContent = `Bonus Scatter +${scatterBonus.toLocaleString('id-ID')} & Pengali Kumulatif aktif!`;
-        heroQuoteEl.textContent = '"15 Putaran Gratis terbuka! Petir akan terus terkumpul!"';
+        bannerSubEl.textContent = `Bonus Scatter +${scatterBonus.toLocaleString('id-ID')} & tombol Auto Gratis siap!`;
+        heroQuoteEl.textContent = '"15 Putaran Gratis terbuka! Aktifkan Auto Gratis atau putar manual!"';
         await sleep(1100);
       } else if (inFreeMode && scatterCount >= 3) {
         freeSpinsLeft += 5;
@@ -612,13 +643,32 @@
       }
 
       if (inFreeMode && freeSpinsLeft === 0) {
+        autoFreeSpin = false;
         bannerSubEl.textContent = `Babak Putaran Gratis selesai (Pengali akhir ${cumulativeMult}x)`;
         cumulativeMult = 0;
       }
 
       isSpinning = false;
       updateUI();
+
+      // Lanjutkan otomatis jika Auto Gratis aktif dan masih ada sisa putaran gratis
+      if (autoFreeSpin && freeSpinsLeft > 0) {
+        await sleep(650);
+        if (autoFreeSpin && freeSpinsLeft > 0 && !isSpinning) {
+          handleSpin();
+        }
+      }
     }
+
+    autoBonusBtn.addEventListener('click', () => {
+      if (freeSpinsLeft <= 0) return;
+      autoFreeSpin = !autoFreeSpin;
+      playTone(autoFreeSpin ? 580 : 340, 'triangle', 0.1);
+      updateUI();
+      if (autoFreeSpin && !isSpinning) {
+        handleSpin();
+      }
+    });
 
     spinBtn.addEventListener('click', handleSpin);
     decBtn.addEventListener('click', () => { if (costIndex > 0) { costIndex--; playTone(300, 'sine', 0.06); updateUI(); } });
